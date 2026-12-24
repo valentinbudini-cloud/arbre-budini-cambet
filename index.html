@@ -88,6 +88,26 @@ button{cursor:pointer}
 .tl{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .year{font:500 22px var(--serif);color:#6a5846}
 .summaryGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;max-width:1100px}
+/* Sources & pistes */
+.spSwitch{display:inline-flex;gap:4px;padding:5px;margin:0 0 26px;background:#f3efe7;border:1px solid var(--line);border-radius:999px;max-width:100%}
+.spSwitch button{border:0;background:transparent;border-radius:999px;padding:8px 16px;color:var(--muted);font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.spSwitch button:hover{color:var(--ink)}
+.spSwitch button.on{background:#3f3a34;color:#faf9f6;box-shadow:0 2px 8px rgba(44,40,36,.12)}
+.spLeads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;max-width:1180px;align-items:start}
+.spLeads .panel h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.spLeads .panel h2 small{font:400 13px Inter,system-ui,sans-serif;color:var(--muted)}
+.spLeads .personRow{align-items:center}
+.qGroup{margin:18px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card,.srcRow{transition:box-shadow .3s,background .3s}
+.card.srcHit .slip{outline:3px solid #8a9a7b;outline-offset:4px;box-shadow:0 0 0 10px rgba(138,154,123,.18),0 10px 24px rgba(44,40,36,.08)}
+.card.srcHit h3{color:#3d5344}
+.srcRow.srcHit{background:#eef3ea;box-shadow:inset 4px 0 0 #8a9a7b;padding-left:12px;border-radius:8px}
+@media(max-width:800px){
+  .spLeads{grid-template-columns:1fr}
+  .spSwitch button{padding:8px 13px;font-size:13px}
+  .tabs{gap:0;padding:4px;justify-content:space-between}
+  .tabs button{padding:8px 4px;font-size:12px;white-space:nowrap;letter-spacing:-.01em}
+}
 .panel{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:22px}
 .panel h2{font:500 28px/1.1 var(--serif);margin:0 0 12px}
 .listTree{max-width:760px}
@@ -161,7 +181,6 @@ a{color:inherit}
   <section class="stage" id="stageMap"><svg id="mapSvg" aria-label="Carte des lieux"></svg></section>
   <section class="stage" id="stageSources"><div class="scroll" id="sourcesPane"></div></section>
   <section class="stage" id="stageTimeline"><div class="scroll" id="timelinePane"></div></section>
-  <section class="stage" id="stageSummary"><div class="scroll" id="summaryPane"></div></section>
   <section class="stage" id="stageAnecdotes"><div class="scroll" id="anecdotesPane"></div></section>
 
   <button class="brand pill" id="brandBtn">Arbre Budini &amp; Cambet ▾</button>
@@ -288,9 +307,10 @@ const state={
   view:'tree', root:'P001', gens:6, mode:'fan',
   fan:{x:0,y:0,k:1}, map:{x:0,y:0,k:1},
   place:null, person:null, source:null, sourceMode:'gallery',
-  fittedMap:false, fittedFan:false
+  fittedMap:false, fittedFan:false,
+  spTab:'sources', highlightSource:null
 };
-const tabs=[['tree','Arbre'],['sources','Sources'],['timeline','Chronologie'],['map','Lieux'],['anecdotes','Anecdotes'],['summary','Pistes & Résumé']];
+const tabs=[['tree','Arbre'],['timeline','Chronologie'],['map','Lieux'],['anecdotes','Anecdotes'],['sources','Sources & pistes']];
 let anecCat='all';
 const tabsEl=document.querySelector('#tabs');
 tabs.forEach(([id,label])=>{
@@ -301,6 +321,7 @@ tabs.forEach(([id,label])=>{
 
 function show(view){
   state.view=view;
+  if(view!=='sources')state.highlightSource=null;
   document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));
   document.querySelector('#stage'+view[0].toUpperCase()+view.slice(1)).classList.add('on');
   tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
@@ -311,7 +332,6 @@ function show(view){
   if(view==='map'){renderMap(); if(!state.fittedMap)fitMap()}
   if(view==='sources')renderSources();
   if(view==='timeline')renderTimeline();
-  if(view==='summary')renderSummary();
   if(view==='anecdotes')renderAnecdotes();
 }
 function closeDrawers(clear=true){
@@ -343,7 +363,7 @@ function renderControls(){
     });
     box.append(m);
   }
-  if(state.view==='sources'){
+  if(state.view==='sources'&&state.spTab!=='pistes'){
     const m=pill(); m.classList.add('seg');
     [['gallery','Galerie'],['index','Index']].forEach(([id,label])=>{
       const b=document.createElement('button');
@@ -601,7 +621,7 @@ function openPerson(id){
   <p style="margin-top:16px"><button class="chip" id="recenter">Recentrer l’éventail ici</button></p></div>`;
   d.querySelector('#closePerson').onclick=()=>closeDrawers();
   d.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>openPerson(b.dataset.jump));
-  d.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>openSource(b.dataset.source));
+  d.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>revealSource(b.dataset.source));
   d.querySelector('#recenter').onclick=()=>{state.root=id; state.fittedFan=false; state.mode='fan'; show('tree'); fitFan(true)};
 }
 
@@ -764,13 +784,31 @@ function openPlace(name){
   d.querySelector('#placeFilter').oninput=render; render();
 }
 
+function spSwitcher(){
+  const leads=D.People.filter(p=>p.status==='lead').length;
+  const open=D.Questions.filter(q=>q.status==='open').length;
+  const sw=document.createElement('div'); sw.className='spSwitch'; sw.setAttribute('role','tablist'); sw.setAttribute('aria-label','Sources et pistes');
+  [['sources','Sources ('+D.Sources.length+')'],['pistes','Pistes ouvertes']].forEach(([id,label])=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=label; b.dataset.sp=id;
+    b.setAttribute('role','tab'); b.setAttribute('aria-selected',state.spTab===id?'true':'false');
+    if(id==='pistes')b.title=leads+' pistes · '+open+' questions ouvertes';
+    b.className=state.spTab===id?'on':'';
+    b.onclick=()=>{state.spTab=id; state.highlightSource=null; renderSources(); renderControls(); document.querySelector('#sourcesPane').scrollTop=0};
+    sw.append(b);
+  });
+  return sw;
+}
 function renderSources(){
   const pane=document.querySelector('#sourcesPane');
-  pane.innerHTML=`<div class="toolbar"><div><div class="kicker">Archives</div><h1>Sources</h1></div><div class="meta">${D.Sources.length} notices</div></div>`;
+  pane.replaceChildren();
+  if(state.spTab==='pistes'){renderPistes(pane);return}
+  pane.innerHTML=`<div class="toolbar"><div><div class="kicker">Archives &amp; recherches</div><h1>Sources &amp; pistes</h1></div><div class="meta">${D.Sources.length} notices</div></div>`;
+  pane.append(spSwitcher());
+  const hl=state.highlightSource;
   if(state.sourceMode==='gallery'){
     const g=document.createElement('div'); g.className='gallery';
     D.Sources.forEach((s,i)=>{
-      const b=document.createElement('button'); b.className='card';
+      const b=document.createElement('button'); b.className='card'+(s.id===hl?' srcHit':''); b.dataset.sid=s.id;
       const st=sourceStatus(s);
       b.innerHTML=`<div class="slip ${i%3===1?'alt':i%3===2?'ink':''}">${escapeHtml(s.citation||s.title)}</div><h3>${escapeHtml(s.title)}</h3><div class="badges"><span class="badge ${st==='supported'?'ok':st==='family'?'fam':'order'}">${statusLabel(st)}</span></div><div class="meta">${s.id} · ${escapeHtml(s.locator||s.kind)}</div>`;
       b.onclick=()=>openSource(s.id); g.append(b);
@@ -778,12 +816,36 @@ function renderSources(){
     pane.append(g);
   }else{
     D.Sources.forEach(s=>{
-      const b=document.createElement('button'); b.className='srcRow';
+      const b=document.createElement('button'); b.className='srcRow'+(s.id===hl?' srcHit':''); b.dataset.sid=s.id;
       const st=sourceStatus(s);
       b.innerHTML=`<span><strong>${escapeHtml(s.title)}</strong><div class="meta">${s.id} · ${escapeHtml(s.kind)} · ${statusLabel(st)}</div></span>`;
       b.onclick=()=>openSource(s.id); pane.append(b);
     });
   }
+  if(hl){
+    const t=pane.querySelector('[data-sid="'+hl+'"]');
+    if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'center',behavior:'instant'}));
+  }
+}
+function revealSource(id){
+  if(!sources[id])return;
+  state.spTab='sources';
+  state.highlightSource=id;
+  document.querySelector('#inspector').classList.remove('on');
+  show('sources');
+}
+function renderPistes(pane){
+  const leads=D.People.filter(p=>p.status==='lead');
+  const open=D.Questions.filter(q=>q.status==='open');
+  const done=D.Questions.filter(q=>q.status!=='open');
+  pane.innerHTML=`<div class="toolbar"><div><div class="kicker">Archives &amp; recherches</div><h1>Sources &amp; pistes</h1></div><div class="meta">${leads.length} pistes · ${open.length} questions ouvertes</div></div>`;
+  pane.append(spSwitcher());
+  const qRow=q=>`<div class="eventRow"><div><strong>${escapeHtml(q.question)}</strong><div class="meta">${q.status==='open'?'Ouverte':'Résolue'} · ${escapeHtml(q.next_search||q.notes||'')}</div></div></div>`;
+  const grid=document.createElement('div'); grid.className='spLeads';
+  grid.innerHTML=`<div class="panel"><h2>Pistes <small>${leads.length} personnes</small></h2>${leads.map(p=>`<button class="personRow" data-person="${p.id}"><span class="avatar">${initials(p)}</span><span><strong>${escapeHtml(p.name)}</strong><div class="meta">Piste · ${escapeHtml((p.notes||'').slice(0,160))}…</div></span></button>`).join('')||'<p class="meta">Aucune piste pour le moment.</p>'}</div>
+  <div class="panel"><h2>Questions <small>${open.length} ouvertes · ${done.length} résolues</small></h2><div class="qGroup">Ouvertes</div>${open.map(qRow).join('')}<div class="qGroup">Résolues</div>${done.map(qRow).join('')}</div>`;
+  pane.append(grid);
+  pane.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>openPerson(b.dataset.person));
 }
 function linkedPeople(sid){
   const ids=new Set();
@@ -844,20 +906,6 @@ function renderTimeline(){
   });
   pane.append(wrap);
 }
-function renderSummary(){
-  const pane=document.querySelector('#summaryPane');
-  const leads=D.People.filter(p=>p.status==='lead');
-  pane.innerHTML=`<div class="kicker">Pour la famille</div><h1>Pistes &amp; Résumé</h1>
-  <div class="summaryGrid"><div class="panel"><h2>Ce que l’on peut dire</h2>
-  <p>L’arbre part de Valentin et suit le côté paternel. Dominique Denis Budini naît à Ismailia en 1909 ; il est le fils de Luigi Giuseppe Budini, né à Suez en 1885, et de Clelia Fanesi, née à Porto Recanati en 1889, mariés à Ismailia le 23 février 1908. Le double mariage raconté par Bruno est confirmé : sept mois plus tard, le père de Luigi, Domenico Budini, cordonnier, et la mère de Clelia, Angelica Solazzi (ou Stazzi), font publier leur propre mariage à Porto Recanati. La copie intégrale de l’acte de décès de Dominique (Eaubonne, 1990, acte n° 555), reçue le 24 décembre 2026, confirme ses parents, Louis Budini et Amélie Fanesi, et son domicile au 4, Avenue Jeanne d’Arc, Saint-Gratien. Ses frère et sœur Giuseppe (1911) et Giacomina Iolanda (1913) sont nés le long du canal de Suez. La lignée Budini est attestée à Porto Recanati depuis Pierdomenico Budini et Francesca Morsica, vers 1800 ; les familles Fanesi, Cittadini, Solazzi, Grilli et Capozucchi remontent, elles, vers 1785–1805. Côté Cambet, la lignée remonte de Lyon et Dagneux jusqu’à Claudine Piffady, vers 1590, en passant par la Maison Cambet.</p>
-  <p>Les faits attestés, les témoignages familiaux et les pistes restent séparés. L’ancienne hypothèse d’une origine à Udine n’est pas retenue pour cette famille.</p>
-  <p>${D.People.filter(p=>p.status!=='lead').length} personnes dans l’arbre principal · ${D.Sources.length} sources · ${D.Questions.filter(q=>q.status==='open').length} questions ouvertes.</p></div>
-  <div class="panel"><h2>Pistes</h2>${leads.map(p=>`<button class="personRow" data-person="${p.id}"><span class="avatar">${initials(p)}</span><span><strong>${escapeHtml(p.name)}</strong><div class="meta">Piste · ${escapeHtml(p.notes.slice(0,160))}…</div></span></button>`).join('')}</div></div>
-  <div class="panel" style="margin-top:22px;max-width:1100px"><h2>Questions</h2>${D.Questions.map(q=>`<div class="eventRow"><div><strong>${escapeHtml(q.question)}</strong><div class="meta">${q.status==='open'?'Ouverte':'Résolue'} · ${escapeHtml(q.next_search||q.notes)}</div></div></div>`).join('')}</div>`;
-  pane.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>openPerson(b.dataset.person));
-}
-
-
 const ANEC_CATS=[['all','Toutes'],['egypte','Égypte & Suez'],['italie','Italie'],['savoie','Savoie & Ain'],['diaspora','Diaspora']];
 const ANECDOTES=[
  {n:'I', featured:true, cats:['egypte','italie'], cat:'Égypte & Italie', accent:'#c9a978',
@@ -981,7 +1029,7 @@ function renderAnecdotes(){
       const b=el('button','chip'); b.textContent=shortName(byId(id)); b.onclick=()=>openPerson(id); links.append(b);
     });
     a.sources.filter(id=>sources[id]).forEach(id=>{
-      const b=el('button','chip'); b.textContent='Source '+id; b.title=sources[id].title; b.onclick=()=>openSource(id); links.append(b);
+      const b=el('button','chip'); b.textContent='Source '+id; b.title=sources[id].title; b.onclick=()=>revealSource(id); links.append(b);
     });
     card.append(links);
     grid.append(card);
@@ -1000,7 +1048,7 @@ function renderHits(q){
   const items=[];
   D.People.forEach(p=>{if(!s||(p.name+' '+p.aliases+' '+p.id).toLowerCase().includes(s))items.push({kind:'Personne', label:p.name, fn:()=>openPerson(p.id)})});
   mappedPlaces().forEach(name=>{if(!s||name.toLowerCase().includes(s))items.push({kind:'Lieu', label:name, fn:()=>{show('map'); openPlace(name)}})});
-  D.Sources.forEach(src=>{if(!s||(src.title+' '+src.citation+' '+src.id+' '+src.locator).toLowerCase().includes(s))items.push({kind:'Source', label:src.title, fn:()=>openSource(src.id)})});
+  D.Sources.forEach(src=>{if(!s||(src.title+' '+src.citation+' '+src.id+' '+src.locator).toLowerCase().includes(s))items.push({kind:'Source', label:src.title, fn:()=>revealSource(src.id)})});
   items.slice(0,40).forEach(it=>{
     const b=document.createElement('button'); b.className='hit';
     b.innerHTML=`<div class="kicker">${it.kind}</div>${escapeHtml(it.label)}`;
