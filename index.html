@@ -104,6 +104,45 @@ a{color:inherit}
   .drawer{top:auto;height:74%}
   .caption{display:none}
 }
+
+/* Anecdotes */
+.anecWrap{max-width:1180px;margin:0 auto}
+.anecHead{max-width:760px}
+.anecHead h1{font:500 56px/1 var(--serif);margin:.12em 0 .25em}
+.anecHead p{color:var(--muted);font-size:16px;margin:0}
+.anecStats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 26px}
+.anecStat{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.anecStat b{display:block;font:500 38px/1 var(--serif);color:#5a4a3a}
+.anecStat span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.anecFilters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.anecFilters button{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 14px;color:var(--muted);font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.anecFilters button:hover{background:#f6f1e8;color:var(--ink)}
+.anecFilters button.on{background:#3f3a34;border-color:#3f3a34;color:#faf9f6}
+.anecGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.anecCard{position:relative;background:#fffdf9;border:1px solid var(--line);border-radius:20px;padding:26px 28px 22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;overflow:hidden}
+.anecCard:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(44,40,36,.10);border-color:#d6ccbd}
+.anecCard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,#d9cbb6)}
+.anecCard.featured{grid-column:1 / -1;background:linear-gradient(135deg,#fbf6ec,#f5efe3)}
+.anecCard.featured .anecBody{font-size:17px;max-width:900px}
+.anecTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.anecNum{font:italic 500 30px/1 var(--serif);color:#b8a990}
+.anecCat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.anecCard h2{font:500 30px/1.1 var(--serif);margin:0}
+.anecCard.featured h2{font-size:38px}
+.anecBody{margin:0;color:#3d3833;line-height:1.6}
+.anecBody em{font-family:var(--serif);font-size:1.1em}
+.anecMeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.anecLinks{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px dashed var(--line);margin-top:auto}
+.anecLinks .chip{margin:0;font-size:13px;background:#fff;transition:background .2s}
+.anecLinks .chip:hover{background:#f6f1e8}
+.anecLinks .lbl{align-self:center;font-size:12px;color:var(--muted);margin-right:4px}
+@media(max-width:800px){
+  .anecHead h1{font-size:42px}
+  .anecStats{grid-template-columns:repeat(2,1fr)}
+  .anecGrid{grid-template-columns:1fr}
+  .anecCard{padding:22px 20px 18px}
+  .anecCard h2,.anecCard.featured h2{font-size:27px}
+}
 </style>
 <div id="app">
   <section class="stage on" id="stageTree">
@@ -115,6 +154,7 @@ a{color:inherit}
   <section class="stage" id="stageSources"><div class="scroll" id="sourcesPane"></div></section>
   <section class="stage" id="stageTimeline"><div class="scroll" id="timelinePane"></div></section>
   <section class="stage" id="stageSummary"><div class="scroll" id="summaryPane"></div></section>
+  <section class="stage" id="stageAnecdotes"><div class="scroll" id="anecdotesPane"></div></section>
 
   <button class="brand pill" id="brandBtn">Arbre Budini &amp; Cambet ▾</button>
   <div class="menu" id="brandMenu"></div>
@@ -241,7 +281,8 @@ const state={
   place:null, person:null, source:null, sourceMode:'gallery',
   fittedMap:false, fittedFan:false
 };
-const tabs=[['tree','Arbre'],['sources','Sources'],['timeline','Chronologie'],['map','Lieux'],['summary','Pistes & Résumé']];
+const tabs=[['tree','Arbre'],['sources','Sources'],['timeline','Chronologie'],['map','Lieux'],['anecdotes','Anecdotes'],['summary','Pistes & Résumé']];
+let anecCat='all';
 const tabsEl=document.querySelector('#tabs');
 tabs.forEach(([id,label])=>{
   const b=document.createElement('button');
@@ -262,6 +303,7 @@ function show(view){
   if(view==='sources')renderSources();
   if(view==='timeline')renderTimeline();
   if(view==='summary')renderSummary();
+  if(view==='anecdotes')renderAnecdotes();
 }
 function closeDrawers(clear=true){
   document.querySelector('#personDrawer').classList.remove('on');
@@ -804,6 +846,99 @@ function renderSummary(){
   <div class="panel"><h2>Pistes</h2>${leads.map(p=>`<button class="personRow" data-person="${p.id}"><span class="avatar">${initials(p)}</span><span><strong>${escapeHtml(p.name)}</strong><div class="meta">Piste · ${escapeHtml(p.notes.slice(0,160))}…</div></span></button>`).join('')}</div></div>
   <div class="panel" style="margin-top:22px;max-width:1100px"><h2>Questions</h2>${D.Questions.map(q=>`<div class="eventRow"><div><strong>${escapeHtml(q.question)}</strong><div class="meta">${q.status==='open'?'Ouverte':'Résolue'} · ${escapeHtml(q.next_search||q.notes)}</div></div></div>`).join('')}</div>`;
   pane.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>openPerson(b.dataset.person));
+}
+
+
+const ANEC_CATS=[['all','Toutes'],['egypte','Égypte & Suez'],['italie','Italie'],['savoie','Savoie & Ain'],['diaspora','Diaspora']];
+const ANECDOTES=[
+ {n:'I', featured:true, cats:['egypte','italie'], cat:'Égypte & Italie', accent:'#c9a978',
+  title:'Le double mariage d’Ismaïlia et de Porto Recanati (1908)',
+  body:'L’histoire la plus étonnante de la famille. Le 23 février 1908, à la paroisse Saint-François-d’Assise d’Ismaïlia (Égypte), <strong>Luigi Giuseppe Budini</strong> (22 ans) épouse <strong>Clelia Fanesi</strong> (18 ans). Sept mois plus tard, en septembre 1908, leurs propres parents, tous deux veufs — <strong>Domenico Budini</strong> (50 ans) et <strong>Angelica Solazzi</strong> (44 ans) — font publier leurs bans de mariage civil à Porto Recanati. Ils avaient déjà eu deux enfants ensemble à Suez : Aniceto, né en 1904, et Maria, née en 1906. Résultat : le grand-père paternel et la grand-mère maternelle de Dominique Denis Budini étaient aussi mari et femme !',
+  meta:['1908','Ismaïlia & Porto Recanati'], badge:'Attesté par les actes',
+  people:['P104','P105','P119','P122','P129','P130','P004'], sources:['S094','S096','S098']},
+ {n:'II', cats:['egypte','italie'], cat:'Mémoire familiale', accent:'#b9a48a',
+  title:'Le mystère résolu de « pharisi / saresi »',
+  body:'Pendant plus d’un siècle, la mémoire familiale a gardé le souvenir d’une aïeule « Angelina », au nom de jeune fille flou, prononcé « pharisi » ou « saresi ». Les actes de 1908 ont levé le voile : il s’agissait en réalité de deux femmes — la mère <strong>Clelia Fanesi</strong> (<em>« pharisi »</em>) et sa propre mère <strong>Angelica Solazzi</strong> (<em>« saresi »</em>) — dont les prénoms et les noms s’étaient fondus au fil des récits transmis de génération en génération.',
+  meta:['1908','Porto Recanati & Ismaïlia'], badge:'Témoignage familial confirmé',
+  people:['P105','P122','P002'], sources:['S002','S094','S096']},
+ {n:'III', cats:['italie','egypte'], cat:'Métiers', accent:'#a98f72',
+  title:'Deux générations de cordonniers, de l’Adriatique au canal de Suez',
+  body:'Bien avant l’Égypte, <strong>Aniceto Budini</strong> (1834–1886) exerçait déjà le métier de cordonnier (<em>calzolaio</em>) via Mostarini, à Porto Recanati. Son fils <strong>Domenico</strong> (né en 1858) reprend l’alêne et le cuir, puis traverse la Méditerranée vers Suez et Port-Saïd, sur la route du canal de Suez, tout en gardant des liens étroits avec les Marches.',
+  meta:['1834 – 1908','Porto Recanati, Suez, Port-Saïd'], badge:'Attesté par les actes',
+  people:['P131','P119'], sources:['S099','S095','S097']},
+ {n:'IV', cats:['egypte'], cat:'Document d’archives', accent:'#c2b193',
+  title:'Un certificat du Consulat royal d’Italie délivré « gratis per indigenza » (1908)',
+  body:'Le 9 juin 1908, le Consulat royal d’Italie à Port-Saïd délivre à Domenico Budini son certificat d’état libre (n° 70), <em>gratuitement pour cause de pauvreté</em>. Un détail touchant, qui témoigne de la vie modeste des artisans italiens installés le long du canal de Suez au début du XX<sup>e</sup> siècle.',
+  meta:['9 juin 1908','Port-Saïd, Égypte'], badge:'Scan original',
+  people:['P119'], sources:['S095']},
+ {n:'V', cats:['egypte','italie'], cat:'Destins', accent:'#b39a86',
+  title:'Le tragique été 1891, via Carbone n° 13',
+  body:'La petite <strong>Matilde Budini</strong>, née à Suez vers 1887, meurt à Porto Recanati le 6 juillet 1891, à l’âge de 4 ans — deux jours seulement après sa mère <strong>Giacoma Grilli</strong> (décédée le 4 juillet 1891). Son acte de décès rappelle les allers-retours constants de la famille entre l’Égypte et la côte adriatique.',
+  meta:['4 – 6 juillet 1891','Porto Recanati'], badge:'Scan original',
+  people:['P127','P120','P119'], sources:['S097']},
+ {n:'VI', cats:['italie','egypte'], cat:'Vie quotidienne', accent:'#a9b49c',
+  title:'Tisserande, propriétaire, cordonnier : les métiers des Marches',
+  body:'Autour des cordonniers Budini, les registres d’état civil laissent entrevoir la vie quotidienne d’un bourg côtier italien du XIX<sup>e</sup> siècle : <strong>Vincenza Budini</strong> (née en 1864), sœur de Domenico, était tisserande (<em>tessitrice</em>), tandis qu’<strong>Angelica Solazzi</strong> est dite ménagère (<em>massaia</em>) et propriétaire (<em>possidente</em>).',
+  meta:['XIX<sup>e</sup> – début du XX<sup>e</sup> siècle','Porto Recanati & Suez'], badge:'Attesté par les actes',
+  people:['P133','P122','P131'], sources:['S099','S096']},
+ {n:'VII', cats:['savoie'], cat:'Branche maternelle', accent:'#9fb096',
+  title:'Plus de quatre siècles d’enracinement alpin côté Cambet & Bonnival (dès ~1590)',
+  body:'Si la branche Budini raconte une épopée méditerranéenne entre l’Italie, l’Égypte et la France, la branche maternelle de Bruno — les Cambet, Bonnival, Guérin et Morel — plonge ses racines sur plus de quatre siècles dans les villages de Savoie et de l’Ain, jusque vers 1590, avant de passer par Dagneux et Lyon, puis Eaubonne.',
+  meta:['vers 1590 → XX<sup>e</sup> siècle','Savoie, Ain, Dagneux, Lyon, Eaubonne'], badge:'Arbres & registres paroissiaux',
+  people:['P012'], sources:['S004']},
+ {n:'VIII', cats:['diaspora','italie'], cat:'Diaspora', accent:'#9aa9b3',
+  title:'Des Budini de Porto Recanati jusqu’en Australie',
+  body:'Depuis un tout petit territoire autour de <strong>Porto Recanati</strong> et de <strong>Loreto</strong>, dans les Marches, le nom Budini a voyagé loin : en <strong>Égypte</strong> (Suez, Ismaïlia, Port-Saïd), puis en <strong>France</strong> (Eaubonne, Saint-Gratien, Marseille, Rennes). La famille garde aussi le souvenir de cousins en <strong>Australie</strong>, notamment le cousin <strong>Italo Budini</strong>, né en 1937. D’autres Budini apparaissent en Argentine, mais aucun lien avec la lignée de Valentin n’est établi à ce jour.',
+  meta:['XIX<sup>e</sup> – XXI<sup>e</sup> siècle','Italie, Égypte, France, Australie'], badge:'Témoignage familial & registres',
+  people:['P106','P006','P004'], sources:['S002','S012']},
+ {n:'IX', cats:['italie','egypte','savoie'], cat:'Aujourd’hui', accent:'#c9bda9',
+  title:'Une histoire vivante qui continue de s’écrire',
+  body:'Les recherches se poursuivent : des demandes ont été adressées à la commune de Porto Recanati et à l’Archivio di Stato di Macerata, et une copie intégrale de l’acte de décès de Dominique Denis Budini (1990) est demandée à la mairie d’Eaubonne. Chaque réponse pourra apporter de nouveaux noms, de nouvelles dates et de nouvelles histoires à cet atlas.',
+  meta:['Décembre 2026','Porto Recanati, Macerata, Eaubonne'], badge:'Recherches en cours',
+  people:['P004'], sources:['S087','S088','S019']}
+];
+function el(tag, cls, html){const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e}
+function renderAnecdotes(){
+  const pane=document.querySelector('#anecdotesPane');
+  pane.replaceChildren();
+  const wrap=el('div','anecWrap');
+  const head=el('div','anecHead','<div class="kicker">Anecdotes &amp; faits marquants</div><h1>Petites histoires de famille</h1><p>Des détails savoureux, des métiers, des voyages et des mystères résolus, tirés des actes d’archives et des souvenirs transmis dans la famille. Cliquez sur un nom ou une source pour l’ouvrir dans l’atlas.</p>');
+  wrap.append(head);
+  const stats=el('div','anecStats');
+  [['4','continents où le nom Budini a voyagé'],[String(D.People.length),'personnes dans l’atlas'],['430+','ans d’histoire familiale'],['1','double mariage en 1908']].forEach(([b,s])=>{
+    const d=el('div','anecStat'); const bb=document.createElement('b'); bb.textContent=b; const ss=document.createElement('span'); ss.textContent=s; d.append(bb,ss); stats.append(d);
+  });
+  wrap.append(stats);
+  const filters=el('div','anecFilters'); filters.setAttribute('aria-label','Filtrer les anecdotes');
+  ANEC_CATS.forEach(([id,label])=>{
+    const b=document.createElement('button'); b.textContent=label; b.className=anecCat===id?'on':'';
+    b.onclick=()=>{anecCat=id;renderAnecdotes()};
+    filters.append(b);
+  });
+  wrap.append(filters);
+  const grid=el('div','anecGrid');
+  ANECDOTES.filter(a=>anecCat==='all'||a.cats.includes(anecCat)).forEach(a=>{
+    const card=el('article','anecCard'+(a.featured?' featured':''));
+    card.style.setProperty('--accent',a.accent);
+    card.innerHTML='<div class="anecTop"><span class="anecNum">'+a.n+'</span><span class="anecCat">'+a.cat+'</span></div><h2>'+a.title+'</h2><p class="anecBody">'+a.body+'</p>';
+    const meta=el('div','anecMeta');
+    a.meta.forEach(t=>{const s=el('span','badge',t); meta.append(s)});
+    const tone=a.badge.startsWith('Témoignage')?'fam':a.badge.startsWith('Recherches')?'lead':'ok';
+    meta.append(el('span','badge '+tone,a.badge));
+    card.append(meta);
+    const links=el('div','anecLinks');
+    links.append(el('span','lbl','Dans l’atlas :'));
+    a.people.filter(id=>byId(id)).forEach(id=>{
+      const b=el('button','chip'); b.textContent=shortName(byId(id)); b.onclick=()=>openPerson(id); links.append(b);
+    });
+    a.sources.filter(id=>sources[id]).forEach(id=>{
+      const b=el('button','chip'); b.textContent='Source '+id; b.title=sources[id].title; b.onclick=()=>openSource(id); links.append(b);
+    });
+    card.append(links);
+    grid.append(card);
+  });
+  wrap.append(grid);
+  pane.append(wrap);
 }
 
 function openSearch(){
