@@ -2298,7 +2298,7 @@ function renderDecors(){
       if(id&&byId(id))return '<button type="button" class="chip envAncPill" data-person="'+id+'" title="Ouvrir la fiche de '+escapeHtml(byId(id).name)+'">'+escapeHtml(a)+'</button>';
       return '<span class="chip envAncPill">'+escapeHtml(a)+'</span>';
     }).join('');
-    const maps=(z.maps||[]).map(m=>'<a class="envMapBtn" href="'+escapeHtml(m.url)+'" target="_blank" rel="noopener noreferrer"><span class="pinIco" aria-hidden="true">${MAP_PIN_SVG}</span>Voir sur Google Maps → <small>'+escapeHtml(m.label)+'</small></a>').join('');
+    const maps=(z.maps||[]).map(m=>'<a class="envMapBtn" href="'+escapeHtml(m.url)+'" target="_blank" rel="noopener noreferrer"><span class="pinIco" aria-hidden="true">'+MAP_PIN_SVG+'</span>Voir sur Google Maps → <small>'+escapeHtml(m.label)+'</small></a>').join('');
     card.innerHTML='<div class="envTop"><span class="envEra">'+escapeHtml(z.era)+'</span><span class="envBranch"><i></i>'+escapeHtml(br.label)+'</span><span class="envNum">'+String(i+1).padStart(2,'0')+' / '+String(zones.length).padStart(2,'0')+'</span></div>'
       +'<h2>'+escapeHtml(z.title)+'</h2><p class="envSub">'+escapeHtml(z.subtitle)+'</p>'
       +'<div class="envViewer"><div class="envToggles" role="tablist" aria-label="Choisir l\'image"></div><div class="envShots'+(shots.length===3?' three':'')+'"></div></div>'
