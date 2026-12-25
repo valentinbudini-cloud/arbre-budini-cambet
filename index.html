@@ -333,7 +333,7 @@ a{color:inherit}
 #timeBar.on{display:flex;animation:timeBarIn var(--t-med) var(--ease-decel) both}
 @keyframes timeBarIn{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
 .tbRow{display:flex;align-items:center;gap:12px}
-.tbBtn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-pill);padding:7px 14px;min-height:36px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;transition:background var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std),transform var(--t-fast) var(--ease-std)}
+.tbBtn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-pill);padding:7px 14px;min-height:36px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std),transform var(--t-fast) var(--ease-std)}
 .tbBtn:hover{background:#f5efe5}
 .tbBtn:active{transform:scale(.96)}
 .tbBtn.primary{background:var(--accent);border-color:var(--accent);color:#faf8f3;min-width:104px}
@@ -550,9 +550,9 @@ span.envAncPill{color:var(--muted);background:#faf7f2}
   #timeBar{top:62px;width:calc(100% - 20px);padding:9px 12px 8px;gap:4px;border-radius:18px}
   .tbRow{flex-wrap:wrap;gap:6px 8px;justify-content:space-between}
   .tbBtn{padding:6px 11px;min-height:34px;font-size:12px}
-  .tbBtn.primary{min-width:0;order:1}
+  .tbBtn.primary{min-width:96px;order:1}
   .tbYear{font-size:32px;min-width:0;order:2;flex:0 0 auto}
-  #tbReset{order:3}
+  #timeAll{order:3}
   .tbCount{order:4;flex:1 0 100%;font-size:11.5px;text-align:center;line-height:1.25;margin-top:-2px}
   #timeSlider{height:26px}
   .tbEras{height:16px;margin:0 8px}
@@ -1749,10 +1749,10 @@ function ensureTimeBar(){
   bar.setAttribute('role','group');
   bar.setAttribute('aria-label','Frise chronologique de la carte');
   bar.innerHTML=`<div class="tbRow">
-      <button class="tbBtn primary" id="timePlay" aria-label="Lecture">▶ Lecture</button>
+      <button type="button" class="tbBtn primary" id="timePlay" aria-label="Lecture">▶ Lecture</button>
       <div class="tbYear" id="timeYear">${TIME_MAX}</div>
       <div class="tbCount" id="timeCount"></div>
-      <button class="tbBtn" id="timeAll" title="Afficher toute la carte">Tout (${TIME_MAX})</button>
+      <button type="button" class="tbBtn" id="timeAll" title="Afficher toute la carte">Tout (${TIME_MAX})</button>
     </div>
     <input type="range" id="timeSlider" min="${c.minYear}" max="${TIME_MAX}" step="1" value="${TIME_MAX}" aria-label="Année affichée sur la carte">
     <div class="tbEras" id="timeEras"></div>
@@ -1842,7 +1842,12 @@ function updateTimeUI(){
   if(!recent.length)tick.textContent='Faites glisser le curseur vers la droite pour avancer dans le temps.';
   else tick.innerHTML='<b>Dernières arrivées :</b> '+recent.map(d=>`${escapeHtml(d.name)} (${d.year}, ${escapeHtml(d.place.split(',')[0])})`).join(' · ');
   const pb=document.querySelector('#timePlay');
-  if(pb){pb.textContent=timeState.playing?'⏸ Pause':'▶ Lecture'; pb.setAttribute('aria-label', timeState.playing?'Pause':'Lecture')}
+  if(pb){
+    const lbl=timeState.playing?'⏸ Pause':'▶ Lecture';
+    const aria=timeState.playing?'Pause':'Lecture';
+    if(pb.textContent!==lbl)pb.textContent=lbl;
+    if(pb.getAttribute('aria-label')!==aria)pb.setAttribute('aria-label', aria);
+  }
 }
 function togglePlay(){
   if(timeState.playing){stopPlay(); return}
@@ -1858,9 +1863,9 @@ function togglePlay(){
   timeState.raf=requestAnimationFrame(playStep);
 }
 function stopPlay(){
+  if(timeState.raf){cancelAnimationFrame(timeState.raf); timeState.raf=0;}
   if(!timeState.playing)return;
   timeState.playing=false;
-  cancelAnimationFrame(timeState.raf);
   updateTimeUI();
 }
 function playStep(ts){
