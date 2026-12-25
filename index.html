@@ -333,10 +333,10 @@ a{color:inherit}
 #timeBar.on{display:flex;animation:timeBarIn var(--t-med) var(--ease-decel) both}
 @keyframes timeBarIn{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
 .tbRow{display:flex;align-items:center;gap:12px}
-.tbBtn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-pill);padding:7px 14px;min-height:36px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std),transform var(--t-fast) var(--ease-std)}
+.tbBtn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-pill);padding:7px 14px;min-height:36px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std),transform var(--t-fast) var(--ease-std)}
 .tbBtn:hover{background:#f5efe5}
 .tbBtn:active{transform:scale(.96)}
-.tbBtn.primary{background:var(--accent);border-color:var(--accent);color:#faf8f3;min-width:104px}
+.tbBtn.primary{background:var(--accent);border-color:var(--accent);color:#faf8f3;min-width:104px;position:relative;z-index:2;cursor:pointer}
 .tbBtn.primary:hover{background:var(--accent-hover)}
 .tbYear{font:500 44px/1 var(--serif);color:#5a4a3a;font-variant-numeric:tabular-nums;min-width:96px;text-align:center;letter-spacing:.01em}
 .tbCount{flex:1;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
@@ -1612,25 +1612,101 @@ window.addEventListener('keydown',e=>{
   }
 });
 function bindPan(svg, key){
+  const pointers=new Map();
   let drag=null;
+  let pinch=null;
+  let gestureMoved=false;
+  let pinRaf=0;
+  const clampK=(nk, startK)=>{
+    const lo=Math.min(.2, startK);
+    const hi=Math.max(8, startK);
+    return Math.max(lo, Math.min(hi, nk));
+  };
+  const localPoint=(clientX, clientY)=>{
+    const rect=svg.getBoundingClientRect();
+    return {x:clientX-rect.left, y:clientY-rect.top};
+  };
+  const schedulePins=()=>{
+    if(key!=='map' || pinRaf)return;
+    pinRaf=requestAnimationFrame(()=>{pinRaf=0; drawPins();});
+  };
+  const twoPoints=()=>{
+    const pts=[...pointers.values()];
+    const a=pts[0], b=pts[1];
+    return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, d:Math.hypot(a.x-b.x, a.y-b.y)};
+  };
+  const beginPinch=()=>{
+    drag=null;
+    const m=twoPoints();
+    pinch={d:Math.max(m.d, 1), k:state[key].k, mid:{x:m.x, y:m.y}};
+    gestureMoved=true;
+    svg.dataset.dragged='1';
+  };
+  const resumeDrag=()=>{
+    pinch=null;
+    if(pointers.size!==1){drag=null; return;}
+    const [id, p]=pointers.entries().next().value;
+    drag={id, x:p.x, y:p.y, ox:state[key].x, oy:state[key].y, moved:true};
+    gestureMoved=true;
+    svg.dataset.dragged='1';
+  };
   svg.addEventListener('pointerdown',e=>{
-    drag={x:e.clientX, y:e.clientY, ox:state[key].x, oy:state[key].y, moved:false};
-    svg.dataset.dragged='0';
+    if(e.pointerType==='mouse' && e.button!==0)return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
     svg.classList.add('drag');
-    svg.setPointerCapture(e.pointerId);
+    try{svg.setPointerCapture(e.pointerId)}catch(_){}
+    if(pointers.size===1){
+      drag={id:e.pointerId, x:e.clientX, y:e.clientY, ox:state[key].x, oy:state[key].y, moved:false};
+      pinch=null;
+      gestureMoved=false;
+      svg.dataset.dragged='0';
+    }else if(pointers.size>=2){
+      beginPinch();
+    }
   });
   svg.addEventListener('pointermove',e=>{
-    if(!drag)return;
+    if(!pointers.has(e.pointerId))return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if(pointers.size>=2){
+      if(!pinch)beginPinch();
+      const m=twoPoints();
+      const t=state[key];
+      const prev=localPoint(pinch.mid.x, pinch.mid.y);
+      const next=localPoint(m.x, m.y);
+      const ratio=m.d/Math.max(pinch.d, 1);
+      const nk=clampK(pinch.k*ratio, pinch.k);
+      const scale=nk/(t.k||1);
+      t.x=next.x-(prev.x-t.x)*scale;
+      t.y=next.y-(prev.y-t.y)*scale;
+      t.k=nk;
+      pinch.mid={x:m.x, y:m.y};
+      gestureMoved=true;
+      svg.dataset.dragged='1';
+      applyTransform();
+      schedulePins();
+      return;
+    }
+    if(!drag || drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    if(Math.hypot(dx,dy)>4){drag.moved=true; svg.dataset.dragged='1'}
+    if(Math.hypot(dx,dy)>4){drag.moved=true; gestureMoved=true; svg.dataset.dragged='1'}
     state[key].x=drag.ox+dx; state[key].y=drag.oy+dy;
     applyTransform();
   });
-  svg.addEventListener('pointerup',()=>{
-    drag=null; svg.classList.remove('drag');
+  const endPointer=e=>{
+    if(e && pointers.has(e.pointerId))pointers.delete(e.pointerId);
+    else if(e && e.pointerId!=null && !pointers.has(e.pointerId))return;
+    if(pointers.size>=2){beginPinch(); return;}
+    if(pointers.size===1){resumeDrag(); return;}
+    drag=null; pinch=null; svg.classList.remove('drag');
     if(key==='map')drawPins();
-    setTimeout(()=>{svg.dataset.dragged='0'},0);
-  });
+    // Keep the drag/pinch flag until the next press so a delayed mobile click
+    // cannot open a person or a pin after the gesture.
+    if(gestureMoved)svg.dataset.dragged='1';
+    else svg.dataset.dragged='0';
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  svg.addEventListener('lostpointercapture', endPointer);
   svg.addEventListener('wheel',e=>{
     e.preventDefault();
     const f=e.deltaY<0?1.08:0.92;
@@ -1777,7 +1853,21 @@ function ensureTimeBar(){
   if(last)last.style.transform='translateX(-100%)';
   const slider=bar.querySelector('#timeSlider');
   slider.oninput=()=>{stopPlay(); setTimeYear(+slider.value, true)};
-  bar.querySelector('#timePlay').onclick=togglePlay;
+  const playBtn=bar.querySelector('#timePlay');
+  // Mobile Safari/Chrome can drop the click that normally follows a tap when the
+  // page is busy repainting. Act on pointerdown, then swallow the click that
+  // belongs to that same press so one tap never toggles twice.
+  let suppressClickUntil=0;
+  playBtn.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse' && e.button!==0)return;
+    suppressClickUntil=performance.now()+1500;
+    togglePlay();
+  });
+  playBtn.addEventListener('click',e=>{
+    if(e.detail===0){togglePlay(); return;}
+    if(performance.now()<suppressClickUntil){suppressClickUntil=0; e.preventDefault(); return;}
+    togglePlay();
+  });
   bar.querySelector('#timeAll').onclick=()=>{stopPlay(); setTimeYear(TIME_MAX, false)};
   ['pointerdown','wheel','click','dblclick'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation()));
   ['pointerdown','wheel','click'].forEach(ev=>pop.addEventListener(ev,e=>e.stopPropagation()));
@@ -1850,8 +1940,14 @@ function updateTimeUI(){
     if(pb.getAttribute('aria-label')!==aria)pb.setAttribute('aria-label', aria);
   }
 }
+let playGen=0;
+function clearPlayLoop(){
+  playGen++;
+  if(timeState.raf){cancelAnimationFrame(timeState.raf); timeState.raf=0;}
+}
 function togglePlay(){
   if(timeState.playing){stopPlay(); return}
+  clearPlayLoop();
   const c=buildChrono();
   if(timeState.year>=TIME_MAX){
     timeState.fresh.clear();
@@ -1861,16 +1957,17 @@ function togglePlay(){
   }
   timeState.playing=true; timeState.last=0; timeState.acc=0;
   updateTimeUI();
-  timeState.raf=requestAnimationFrame(playStep);
+  const gen=playGen;
+  timeState.raf=requestAnimationFrame(ts=>playStep(ts, gen));
 }
 function stopPlay(){
-  if(timeState.raf){cancelAnimationFrame(timeState.raf); timeState.raf=0;}
+  clearPlayLoop();
   if(!timeState.playing)return;
   timeState.playing=false;
   updateTimeUI();
 }
-function playStep(ts){
-  if(!timeState.playing)return;
+function playStep(ts, gen){
+  if(gen!==playGen || !timeState.playing)return;
   if(!timeState.last)timeState.last=ts;
   const dt=Math.min(250, ts-timeState.last); timeState.last=ts;
   timeState.acc+=dt;
@@ -1881,7 +1978,8 @@ function playStep(ts){
     setTimeYear(next, true);
     if(next>=TIME_MAX){stopPlay(); return}
   }
-  timeState.raf=requestAnimationFrame(playStep);
+  if(gen!==playGen || !timeState.playing)return;
+  timeState.raf=requestAnimationFrame(t=>playStep(t, gen));
 }
 
 function drawPeopleDots(){
@@ -1917,15 +2015,24 @@ function paintDots(){
   const g=document.querySelector('#peopleDots'); if(!g)return;
   const k=state.map.k||1;
   const y=timeState.year;
+  const inv=(1/k);
   g.querySelectorAll('.pdot').forEach(el=>{
     const yr=+el.dataset.year;
     const vis=yr<=y && placeVisibleAt(el.dataset.place, y);
-    el.style.display=vis?'':'none';
-    const [x,yy]=el.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
-    el.setAttribute('transform',`translate(${x} ${yy}) scale(${1/k})`);
+    const disp=vis?'':'none';
+    if(el.style.display!==disp)el.style.display=disp;
+    if(el.dataset.k!==String(k)){
+      if(el.dataset.ox===undefined){
+        const nums=el.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+        el.dataset.ox=nums[0]; el.dataset.oy=nums[1];
+      }
+      el.setAttribute('transform',`translate(${el.dataset.ox} ${el.dataset.oy}) scale(${inv})`);
+      el.dataset.k=String(k);
+    }
     const fresh=vis&&timeState.fresh.has(el.dataset.id);
     if(fresh!==el.classList.contains('fresh'))el.classList.toggle('fresh', fresh);
-    el.classList.toggle('sel', timeState.selected===el.dataset.id);
+    const sel=timeState.selected===el.dataset.id;
+    if(sel!==el.classList.contains('sel'))el.classList.toggle('sel', sel);
   });
 }
 function showPersonPop(id){
