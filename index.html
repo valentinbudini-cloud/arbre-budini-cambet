@@ -284,6 +284,102 @@ a{color:inherit}
   .tbYear{font-size:34px;min-width:74px}
   .tbEras button{font-size:10.5px}
 }
+
+/* ---------- Lieux : Décors & lieux de vie ---------- */
+#stageMap{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+#stageMap .mapViewport{position:relative;height:100%;min-height:100%;overflow:hidden}
+#decorsJump{position:absolute;z-index:5;left:50%;top:256px;transform:translateX(-50%);padding:9px 16px;border:1px solid rgba(228,221,210,.95);font-size:13.5px;color:#5a4a3a;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:background .2s,transform .2s}
+#decorsJump:hover{background:#fffdf9}
+#decorsJump .arr{display:inline-block;animation:decorsBob 1.8s ease-in-out infinite}
+@keyframes decorsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){#decorsJump .arr{animation:none}#stageMap{scroll-behavior:auto}}
+.decors{background:linear-gradient(180deg,#f7f3eb 0,#faf9f6 220px);border-top:1px solid var(--line);padding:64px 32px 160px;scroll-margin-top:0}
+.decorsWrap{max-width:1180px;margin:0 auto}
+.decorsHead{max-width:820px}
+.decorsHead .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a6f4d}
+.decorsHead h1{font:500 56px/1 var(--serif);margin:.12em 0 .25em}
+.decorsHead p{color:var(--muted);font-size:16px;margin:0;line-height:1.6}
+.decorsBack{margin-top:16px;border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}
+.decorsBack:hover{background:#f6f1e8;color:var(--ink)}
+.decorsFilters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.decorsFilters button{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 14px;color:var(--muted);font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.decorsFilters button:hover{background:#f6f1e8;color:var(--ink)}
+.decorsFilters button.on{background:#3f3a34;border-color:#3f3a34;color:#faf9f6}
+.decorsFilters button .n{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.decorsList{display:flex;flex-direction:column;gap:34px}
+.envCard{position:relative;background:#fffdf9;border:1px solid var(--line);border-radius:24px;padding:30px 32px 28px;box-shadow:0 10px 30px rgba(44,40,36,.05);overflow:hidden}
+.envCard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent,#c49a4a)}
+.envCard[hidden]{display:none}
+.envTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.envEra{font:500 20px/1 var(--serif);color:#5a4a3a;border:1px solid #e2d5c0;background:#f8f1e4;border-radius:999px;padding:5px 13px;font-variant-numeric:tabular-nums}
+.envBranch{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.envBranch i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--accent)}
+.envNum{margin-left:auto;font:italic 500 18px/1 var(--serif);color:#b3a794}
+.envCard h2{font:500 38px/1.05 var(--serif);margin:0 0 4px}
+.envSub{font:italic 400 20px/1.3 var(--serif);color:#7a6650;margin:0 0 20px}
+.envToggles{display:none;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.envToggles button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
+.envToggles button.on{background:#3f3a34;border-color:#3f3a34;color:#faf9f6}
+.envShots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.envShots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.envShot{margin:0;min-width:0}
+.envShot button{display:block;width:100%;padding:0;border:1px solid #e6dccb;border-radius:14px;overflow:hidden;background:#f3ecdf;position:relative;box-shadow:inset 0 0 0 5px #fffdf9,0 8px 22px rgba(44,40,36,.08)}
+.envShot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.envShot button:hover img{transform:scale(1.035)}
+.envZoom{position:absolute;right:12px;bottom:12px;background:rgba(44,40,36,.72);color:#faf9f6;border-radius:999px;padding:4px 10px;font-size:11.5px;opacity:0;transition:opacity .2s;pointer-events:none}
+.envShot button:hover .envZoom,.envShot button:focus-visible .envZoom{opacity:1}
+.envShot figcaption{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.envShot figcaption b{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#6b5a45;font-weight:600;margin-bottom:2px}
+.envShot figcaption a{text-decoration:underline;text-decoration-color:#d6ccbd;text-underline-offset:2px}
+.envStory{margin:24px 0 0;font-size:16px;line-height:1.7;color:#3d3833;max-width:900px}
+.envStory::first-letter{font:500 1.1em var(--serif)}
+.envAnc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px}
+.envAnc .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.envAnc .chip{margin:0;font-size:13px;background:#fff}
+button.envAncPill{cursor:pointer;transition:background .2s}
+button.envAncPill:hover{background:#f6f1e8}
+span.envAncPill{color:var(--muted);background:#faf7f2}
+.envMaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.envMapBtn{display:inline-flex;align-items:center;gap:8px;border:1px solid #3f3a34;background:#3f3a34;color:#faf9f6;border-radius:999px;padding:8px 15px;font-size:13.5px;text-decoration:none;transition:background .2s}
+.envMapBtn:hover{background:#2a2724}
+.envMapBtn .pinIco{font-size:13px;opacity:.85}
+.envMapBtn small{opacity:.75;font-size:12px}
+.placeMaps{margin:12px 0 4px}
+.placeMaps .envMapBtn{padding:7px 13px;font-size:13px}
+#envLightbox{position:fixed;inset:0;z-index:40;display:none;background:rgba(18,16,14,.975);color:#f4efe6;padding:28px 28px 22px;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#envLightbox.on{display:flex}
+#envLightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;min-height:0}
+#envLightbox img{display:block;max-width:min(1400px,94vw);max-height:78vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#1c1a17}
+#envLightbox figcaption{text-align:center;max-width:820px;font-size:14px;line-height:1.5;color:#e8e0d4}
+#envLightbox figcaption b{display:block;font:500 24px/1.15 var(--serif);color:#faf6ee;margin-bottom:4px}
+#envLightbox figcaption .cr{display:block;font-size:12.5px;color:#b9afa2;margin-top:3px}
+#envLightbox figcaption a{color:#e8d3ad}
+#envLightbox .lbClose{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid #3a3530;background:#221f1c;color:#f4efe6;font-size:24px;line-height:1}
+#envLightbox .lbNav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #3a3530;background:rgba(34,31,28,.85);color:#f4efe6;font-size:26px;line-height:1}
+#envLightbox .lbPrev{left:16px}
+#envLightbox .lbNext{right:16px}
+#envLightbox .lbCount{position:absolute;top:26px;left:22px;font-size:12.5px;color:#b9afa2;letter-spacing:.08em}
+@media(max-width:859px){
+  .envToggles{display:flex}
+  .envShots,.envShots.three{grid-template-columns:1fr}
+  .envShot{display:none}
+  .envShot.on{display:block}
+  .envZoom{opacity:1}
+}
+@media(max-width:800px){
+  .decors{padding:44px 16px 140px}
+  .decorsHead h1{font-size:40px}
+  .envCard{padding:24px 16px 20px;border-radius:20px}
+  .envCard h2{font-size:30px}
+  .envSub{font-size:18px}
+  .envStory{font-size:15px}
+  #decorsJump{top:276px;font-size:13px;padding:8px 14px}
+  #envLightbox{padding:60px 10px 18px}
+  #envLightbox img{max-height:66vh;max-width:96vw}
+  #envLightbox .lbNav{top:auto;bottom:14px;transform:none;width:42px;height:42px}
+  #envLightbox .lbPrev{left:18px}
+  #envLightbox .lbNext{right:18px}
+}
 </style>
 <div id="app">
   <section class="stage on" id="stageTree">
@@ -291,7 +387,7 @@ a{color:inherit}
     <div class="scroll" id="listPane" hidden></div>
     <div class="caption" id="fanCaption">Côté paternel · le côté maternel n’est pas inclus</div>
   </section>
-  <section class="stage" id="stageMap"><svg id="mapSvg" aria-label="Carte des lieux"></svg></section>
+  <section class="stage" id="stageMap"><div class="mapViewport" id="mapViewport"><svg id="mapSvg" aria-label="Carte des lieux"></svg></div><section class="decors" id="decors" aria-label="Décors et lieux de vie"></section></section>
   <section class="stage" id="stageSources"><div class="scroll" id="sourcesPane"></div></section>
   <section class="stage" id="stageTimeline"><div class="scroll" id="timelinePane"></div></section>
   <section class="stage" id="stageAnecdotes"><div class="scroll" id="anecdotesPane"></div></section>
@@ -444,7 +540,7 @@ function show(view){
   closeDrawers(false);
   renderControls();
   if(view==='tree'){renderTree(); if(!state.fittedFan)fitFan(true)}
-  if(view==='map'){renderMap(); if(!state.fittedMap)fitMap()}
+  if(view==='map'){renderMap(); if(!state.fittedMap)fitMap(); ensureDecorsJump(); renderDecors()}
   syncTimeBar();
   if(view==='sources')renderSources();
   if(view==='timeline')renderTimeline();
@@ -885,7 +981,7 @@ function openPlace(name){
   d.classList.add('on');
   const region=name.split(',').slice(1).join(',').trim();
   d.innerHTML=`<header><div><div class="kicker">${escapeHtml(region||'Lieu')}</div><h2>${escapeHtml(name.split(',')[0])}</h2><div class="meta">${escapeHtml(stats.span||'Dates à préciser')} · ${stats.ids.length} personne${stats.ids.length>1?'s':''} · ${stats.count} événement${stats.count>1?'s':''}</div></div><button class="close" id="closePlace" aria-label="Fermer">×</button></header>
-  <div class="body"><div class="kicker">Personnes &amp; événements</div><input class="filter" id="placeFilter" placeholder="Filtrer par nom, année ou événement">
+  <div class="body"><div class="placeMaps"><a class="envMapBtn" id="placeMapsLink" href="${escapeHtml(mapsHref(name))}" target="_blank" rel="noopener noreferrer"><span class="pinIco" aria-hidden="true">⌖</span>Voir sur Google Maps →</a></div><div class="kicker">Personnes &amp; événements</div><input class="filter" id="placeFilter" placeholder="Filtrer par nom, année ou événement">
   <div id="placeList"></div></div>`;
   const render=()=>{
     const q=(d.querySelector('#placeFilter').value||'').toLowerCase();
@@ -1446,8 +1542,8 @@ function ensureTimeBar(){
       <div class="tbLegend"><span><i style="background:${DOT_COLORS.budini}"></i>Budini</span><span><i style="background:${DOT_COLORS.cambet}"></i>Cambet</span><span><i style="background:${DOT_COLORS.deep}"></i>Autres</span><span><i style="background:${DOT_COLORS.union}"></i>Union</span></div>
       <div class="tbTicker" id="timeTicker"></div>
     </div>`;
-  document.querySelector('#stageMap').append(bar);
-  const pop=document.createElement('div'); pop.id='personPop'; document.querySelector('#stageMap').append(pop);
+  document.querySelector('#mapViewport').append(bar);
+  const pop=document.createElement('div'); pop.id='personPop'; document.querySelector('#mapViewport').append(pop);
   const eras=[...new Set([c.minYear,1765,1837,1909,TIME_MAX])].filter(y=>y>=c.minYear&&y<=TIME_MAX).sort((a,b)=>a-b);
   const er=bar.querySelector('#timeEras');
   eras.forEach(y=>{
@@ -1672,6 +1768,445 @@ function hidePersonPop(){
   if(pop)pop.classList.remove('on');
   if(timeState.selected){timeState.selected=null; paintDots()}
 }
+
+/* ---------- Lieux : Décors & lieux de vie (archives réelles + évocations IA) ---------- */
+const ENV_MANIFEST={
+  "version": 1,
+  "generatedAt": "2026-12-25",
+  "aiEngine": "Higgsfield (nano_banana_3)",
+  "zones": [
+    {
+      "slug": "savoie",
+      "title": "Aiguebelette-le-Lac & Domessin",
+      "era": "1740–1830",
+      "branch": "cambet",
+      "subtitle": "Le berceau savoyard des Cambet",
+      "story": "Au XVIIIe siècle, les ancêtres Cambet — Pierre puis François, cultivateur et manouvrier au hameau des Aléras — vivent sur les coteaux verdoyants entre Domessin et le lac d'Aiguebelette. C'est à Domessin que naît Victor François Cambet en 1802, avant de quitter la Savoie pour Lyon avec son épouse Josephte Pioz, originaire du Pont-de-Beauvoisin.",
+      "ancestors": [
+        "Pierre Cambet",
+        "François Cambet",
+        "Victor François Cambet",
+        "Josephte Pioz"
+      ],
+      "maps": [
+        {
+          "label": "Domessin (Savoie)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Domessin,+Savoie,+France"
+        },
+        {
+          "label": "Lac d'Aiguebelette",
+          "url": "https://www.google.com/maps/search/?api=1&query=Aiguebelette-le-Lac,+Savoie,+France"
+        }
+      ],
+      "realImage": {
+        "file": "savoie-real.jpg",
+        "caption": "Panorama ancien du lac d'Aiguebelette (entre 1890 et 1926)",
+        "credit": "Henri Ferrand (1853–1926), BnF Gallica — Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aiguebelette_-_panorama_du_lac_-_btv1b10669894t.jpg",
+        "commonsTitle": "File:Aiguebelette - panorama du lac - btv1b10669894t.jpg",
+        "license": "Public domain"
+      },
+      "aiImage": {
+        "file": "savoie-ai.jpg",
+        "caption": "Évocation romancée d'une ferme savoyarde dominant le lac d'Aiguebelette à la fin du XVIIIe siècle",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "lyon",
+      "title": "Lyon — Presqu'île & Maison Cambet",
+      "era": "1832–1994",
+      "branch": "cambet",
+      "subtitle": "Rue de la Charité, rue Sainte-Hélène & rue Auguste Comte",
+      "story": "Installés sur la Presqu'île dès les années 1830, Victor François, Jean Baptiste puis Joseph et Joseph Guy Cambet ancrent la famille autour de la rue de la Charité, de la rue Sainte-Hélène et de la rue Auguste Comte. La Maison Cambet, céramiste-verrier spécialisé en porcelaine de Limoges et cristallerie (11–13 rue de la Charité, 24 rue Auguste Comte, 37 rue Sainte-Hélène), fait rayonner le nom pendant plus d'un siècle.",
+      "ancestors": [
+        "Victor François Cambet",
+        "Jean Baptiste Cambet",
+        "Joseph Cambet",
+        "Joseph Guy Cambet",
+        "Marie Madeleine Bonnival"
+      ],
+      "maps": [
+        {
+          "label": "13, rue de la Charité (Lyon 2e)",
+          "url": "https://www.google.com/maps/search/?api=1&query=13+rue+de+la+Charit%C3%A9,+69002+Lyon,+France"
+        },
+        {
+          "label": "24, rue Auguste Comte (Lyon 2e)",
+          "url": "https://www.google.com/maps/search/?api=1&query=24+rue+Auguste+Comte,+69002+Lyon,+France"
+        }
+      ],
+      "realImage": {
+        "file": "lyon-real.jpg",
+        "caption": "Carte postale ancienne de la rue de la Charité à Lyon (XIXe siècle)",
+        "credit": "Auteur inconnu (XIXe siècle), Wikimedia Commons — Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon_-_%C3%89cole_de_Commerce_et_Rue_de_la_Charit%C3%A9.jpg",
+        "commonsTitle": "File:Lyon - École de Commerce et Rue de la Charité.jpg",
+        "license": "Public domain"
+      },
+      "extraArchiveAsset": {
+        "file": "assets/carte-cambet-1934.jpg",
+        "caption": "Carte publicitaire originale de la Maison Cambet (1934)"
+      },
+      "aiImage": {
+        "file": "lyon-ai.jpg",
+        "caption": "Évocation romancée de la Presqu'île lyonnaise et d'une vitrine de porcelaine de Limoges dans les années 1920",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "dagneux",
+      "title": "Dagneux (Ain)",
+      "era": "1863–1924",
+      "branch": "cambet",
+      "subtitle": "Le village de la Côtière où naît « Moni »",
+      "story": "À quelques kilomètres au nord-est de Lyon, Dagneux réunit plusieurs générations de la branche maternelle : Anne Marie Guérin y est liée, Jean Baptiste Cambet y décède en 1915, et c'est dans ce village de l'Ain que naît Monique « Moni » Cambet le 4 juillet 1924.",
+      "ancestors": [
+        "Anne Marie Guérin",
+        "Jean Baptiste Cambet",
+        "Monique « Moni » Cambet"
+      ],
+      "maps": [
+        {
+          "label": "Dagneux (Ain)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dagneux,+01120,+France"
+        }
+      ],
+      "realImage": {
+        "file": "dagneux-real.jpg",
+        "caption": "La mairie et le centre du village de Dagneux (Ain)",
+        "credit": "Benoît Prieur (2012), Wikimedia Commons — CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Dagneux.JPG",
+        "commonsTitle": "File:Town hall of Dagneux.JPG",
+        "license": "CC0"
+      },
+      "aiImage": {
+        "file": "dagneux-ai.jpg",
+        "caption": "Évocation romancée d'une ruelle en pierre dorée à Dagneux dans les années 1920",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "porto-recanati",
+      "title": "Porto Recanati & Recanati",
+      "era": "1830–1910",
+      "branch": "budini",
+      "subtitle": "La côte adriatique des Marches, berceau des Budini",
+      "story": "Sur le rivage adriatique des Marches, entre Recanati et Porto Recanati, vivent des artisans et gens de mer : Pierdomenico, Aniceto (calzolaio) et Domenico Budini, mais aussi Pietro Fanesi (cordaro), Vincenzo Grilli (pescatore) et Angelo Solazzi (sarto). C'est là que naît Clelia « Amélie » Fanesi en 1889, avant l'aventure méditerranéenne vers l'Égypte.",
+      "ancestors": [
+        "Pierdomenico Budini",
+        "Aniceto Budini",
+        "Domenico Budini",
+        "Pietro Fanesi",
+        "Vincenzo Grilli",
+        "Angelo Solazzi",
+        "Clelia « Amélie » Fanesi"
+      ],
+      "maps": [
+        {
+          "label": "Porto Recanati (Marches)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Porto+Recanati,+MC,+Italy"
+        },
+        {
+          "label": "Recanati (Marches)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Recanati,+MC,+Italy"
+        }
+      ],
+      "realImage": {
+        "file": "porto-recanati-real.jpg",
+        "caption": "La plage et les maisons colorées de Porto Recanati face au mont Conero",
+        "credit": "Paulacastelli (2018), Wikimedia Commons — CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_Recanati_-_la_spiaggia.jpg",
+        "commonsTitle": "File:Porto Recanati - la spiaggia.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      "aiImage": {
+        "file": "porto-recanati-ai.jpg",
+        "caption": "Évocation romancée du front de mer de Porto Recanati et de ses barques de pêcheurs à la fin du XIXe siècle",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "suez",
+      "title": "Le Canal de Suez — Ismaïlia & Port-Saïd",
+      "era": "1885–1916",
+      "branch": "budini",
+      "subtitle": "L'épopée égyptienne de la branche Budini",
+      "story": "De Suez à Port-Saïd en passant par Ismaïlia, toute une génération Budini grandit au bord du canal : Luigi Giuseppe Budini naît à Suez en 1885 et épouse Clelia Fanesi à l'église Saint-François-d'Assise d'Ismaïlia en 1908. Leurs enfants naissent au fil du canal : Dominique Denis à Ismaïlia en 1909, Giuseppe à Port-Saïd en 1911, Giacomina à Suez en 1913 et Jacqueline à Ismaïlia en 1916.",
+      "ancestors": [
+        "Luigi Giuseppe Budini",
+        "Clelia « Amélie » Fanesi",
+        "Dominique Denis Budini",
+        "Giuseppe Budini",
+        "Giacomina Budini",
+        "Jacqueline Budini"
+      ],
+      "maps": [
+        {
+          "label": "Ismaïlia (Égypte)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ismailia,+Egypt"
+        },
+        {
+          "label": "Port-Saïd (Égypte)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Port+Said,+Egypt"
+        }
+      ],
+      "realImage": {
+        "file": "suez-real.jpg",
+        "caption": "Le port de Port-Saïd et l'entrée du canal de Suez (vers 1900)",
+        "credit": "Matson Collection, Library of Congress (c. 1900) — Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_views._Port_Said._Port_Said_harbor_and_entrance_of_Suez_Canal_LOC_matpc.14202.jpg",
+        "commonsTitle": "File:Egyptian views. Port Said. Port Said harbor and entrance of Suez Canal LOC matpc.14202.jpg",
+        "license": "Public domain"
+      },
+      "aiImage": {
+        "file": "suez-ai.jpg",
+        "caption": "Évocation romancée d'une avenue bordée de palmiers à Ismaïlia au bord du canal de Suez vers 1909",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "bourg-saint-andeol",
+      "title": "Bourg-Saint-Andéol (Ardèche)",
+      "era": "1880–1900",
+      "branch": "cambet",
+      "subtitle": "Sur les rives du Rhône, les racines Bonnival",
+      "story": "C'est dans cette cité de pierre dorée au bord du Rhône que vivent Augustin Bonnival et Sophie Marie Louise Fermond à la fin du XIXe siècle. Leurs enfants y naissent à deux ans d'intervalle : Marie Madeleine Bonnival en 1881, qui épousera Joseph Cambet à Lyon, et son frère André Bonnival en 1883, mort pour la France durant la Grande Guerre.",
+      "ancestors": [
+        "Augustin Bonnival",
+        "Sophie Marie Louise Fermond",
+        "Marie Madeleine Bonnival",
+        "André Bonnival"
+      ],
+      "maps": [
+        {
+          "label": "Bourg-Saint-Andéol (Ardèche)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bourg-Saint-And%C3%A9ol,+07700,+France"
+        }
+      ],
+      "realImage": {
+        "file": "bourg-saint-andeol-real.jpg",
+        "caption": "Bourg-Saint-Andéol vu du Rhône (entre 1890 et 1926)",
+        "credit": "Henri Ferrand (1853–1926), BnF Gallica — Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bourg_St_And%C3%A9ol_vu_du_Rh%C3%B4ne_-_btv1b10665574g.jpg",
+        "commonsTitle": "File:Bourg St Andéol vu du Rhône - btv1b10665574g.jpg",
+        "license": "Public domain"
+      },
+      "aiImage": {
+        "file": "bourg-saint-andeol-ai.jpg",
+        "caption": "Évocation romancée de Bourg-Saint-Andéol dans la brume matinale du Rhône vers 1890",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "saint-gratien",
+      "title": "Saint-Gratien & Eaubonne",
+      "era": "1950–2015",
+      "branch": "union",
+      "subtitle": "Le foyer francilien où s'unissent Budini et Cambet",
+      "story": "En région parisienne, au 4, avenue Jeanne d'Arc à Saint-Gratien, Dominique Denis Budini et Monique « Moni » Cambet bâtissent leur maison de famille — le point de rencontre entre la lignée italo-égyptienne et la lignée lyonnaise. Angelina y repose également, ancrant durablement cette commune du Val-d'Oise dans la mémoire familiale.",
+      "ancestors": [
+        "Dominique Denis Budini",
+        "Monique « Moni » Cambet",
+        "Angelina"
+      ],
+      "maps": [
+        {
+          "label": "4, avenue Jeanne d'Arc (Saint-Gratien)",
+          "url": "https://www.google.com/maps/search/?api=1&query=4+Avenue+Jeanne+d%27Arc,+95210+Saint-Gratien,+France"
+        }
+      ],
+      "realImage": {
+        "file": "saint-gratien-real.jpg",
+        "caption": "Le château du maréchal de Catinat au cœur de Saint-Gratien (Val-d'Oise)",
+        "credit": "Havang(nl) (2015), Wikimedia Commons — CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint-Gratien_(Val-d%27Oise)_Ch%C3%A2teau_du_mar%C3%A9chal_de_Catinat.JPG",
+        "commonsTitle": "File:Saint-Gratien (Val-d'Oise) Château du maréchal de Catinat.JPG",
+        "license": "CC0"
+      },
+      "aiImage": {
+        "file": "saint-gratien-ai.jpg",
+        "caption": "Évocation romancée d'une avenue arborée et d'une maison en meulière à Saint-Gratien dans les années 1960",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    },
+    {
+      "slug": "rennes",
+      "title": "Rennes (Bretagne)",
+      "era": "Aujourd'hui",
+      "branch": "union",
+      "subtitle": "Le chapitre contemporain de la famille en France",
+      "story": "Capitale bretonne aux maisons à pans de bois et aux places de granit, Rennes est le port d'attache contemporain de la famille en France : Josette y a vécu jusqu'en 2022, et c'est aujourd'hui le point d'ancrage français de Bruno, Valentin et Elisa.",
+      "ancestors": [
+        "Josette",
+        "Bruno Budini",
+        "Valentin Budini",
+        "Elisa Budini"
+      ],
+      "maps": [
+        {
+          "label": "Rennes (centre historique)",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rennes,+France"
+        }
+      ],
+      "realImage": {
+        "file": "rennes-real.jpg",
+        "caption": "La place Sainte-Anne et ses maisons à pans de bois au cœur de Rennes",
+        "credit": "TouN (2011), Wikimedia Commons — CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_Saint_Anne_Rennes.JPG",
+        "commonsTitle": "File:Place Saint Anne Rennes.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      "aiImage": {
+        "file": "rennes-ai.jpg",
+        "caption": "Évocation romancée d'un après-midi doré dans le centre historique de Rennes",
+        "engine": "Higgsfield (nano_banana_3)"
+      }
+    }
+  ]
+};
+const ENV_PERSON={
+  'Pierre Cambet':'P048','François Cambet':'P030','Victor François Cambet':'P028','Josephte Pioz':'P027',
+  'Jean Baptiste Cambet':'P023','Joseph Cambet':'P018','Joseph Guy Cambet':'P009','Marie Madeleine Bonnival':'P020',
+  'Anne Marie Guérin':'P021','Monique « Moni » Cambet':'P012',
+  'Pierdomenico Budini':'P139','Aniceto Budini':'P131','Domenico Budini':'P119','Pietro Fanesi':'P143','Vincenzo Grilli':'P135',
+  'Angelo Solazzi':'P137','Clelia « Amélie » Fanesi':'P105','Luigi Giuseppe Budini':'P104','Dominique Denis Budini':'P004',
+  'Giuseppe Budini':'P141','Giacomina Budini':'P142','Jacqueline Budini':'P006',
+  'Augustin Bonnival':'P022','Sophie Marie Louise Fermond':'P024',
+  'Josette':'P010','Bruno Budini':'P002','Valentin Budini':'P001','Elisa Budini':'P103'
+};
+const ENV_BRANCH={
+  cambet:{label:'Côté Cambet', color:DOT_COLORS.cambet},
+  budini:{label:'Côté Budini', color:DOT_COLORS.budini},
+  union:{label:'Foyer familial', color:DOT_COLORS.union}
+};
+const ENV_FILTERS=[['all','Tous'],['cambet','Côté Cambet'],['budini','Côté Budini'],['union','Foyer familial']];
+const CARTE_1934={file:'assets/carte-cambet-1934.jpg', caption:'Carte publicitaire de la Maison Cambet, « céramiste-verrier, 13, rue de la Charité à Lyon », 25 mai 1934', credit:'Collection familiale / Delcampe'};
+let envFilter='all';
+let envBuilt=false;
+const lbState={items:[], idx:0, opener:null};
+
+function envShotsFor(z){
+  const shots=[
+    {kind:'ai', src:'assets/env/'+z.aiImage.file, label:'Évocation d\'époque (IA · Higgsfield)', short:'Évocation IA', caption:z.aiImage.caption, credit:'Image générée avec '+(z.aiImage.engine||ENV_MANIFEST.aiEngine||'Higgsfield')+' — évocation artistique, non documentaire'},
+    {kind:'real', src:'assets/env/'+z.realImage.file, label:'Archive / Photo réelle · Wikimedia Commons', short:'Photo réelle', caption:z.realImage.caption, credit:z.realImage.credit||'', sourceUrl:z.realImage.sourceUrl||''}
+  ];
+  if(z.slug==='lyon')shots.push({kind:'carte', src:CARTE_1934.file, label:'Carte 1934 · Maison Cambet', short:'Carte 1934', caption:CARTE_1934.caption, credit:CARTE_1934.credit});
+  return shots;
+}
+function mapsHref(name){
+  const pt=PLACES[name];
+  const q=pt&&pt.lat!=null?(pt.lat+','+pt.lng):name;
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+}
+function ensureDecorsJump(){
+  const vp=document.querySelector('#mapViewport'); if(!vp||document.querySelector('#decorsJump'))return;
+  const b=document.createElement('button');
+  b.id='decorsJump'; b.className='pill'; b.type='button';
+  b.innerHTML='Décors d\'époque ('+ENV_MANIFEST.zones.length+' lieux) <span class="arr" aria-hidden="true">↓</span>';
+  b.onclick=()=>{stopPlay(); const st=document.querySelector('#stageMap'); const d=document.querySelector('#decors'); st.scrollTo({top:d.offsetTop, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+  ['pointerdown','wheel','click'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
+  vp.append(b);
+}
+function renderDecors(){
+  const host=document.querySelector('#decors'); if(!host)return;
+  if(envBuilt){applyEnvFilter(); return}
+  envBuilt=true;
+  const zones=ENV_MANIFEST.zones;
+  host.innerHTML='<div class="decorsWrap"><header class="decorsHead"><div class="kicker">Lieux · immersion</div><h1>Décors &amp; lieux de vie</h1><p>Huit décors pour entrer dans la vie de la famille, du berceau savoyard des Cambet et de la côte adriatique des Budini jusqu’au foyer de Saint-Gratien. Chaque lieu mêle une évocation d’époque romancée et une archive ou photo réelle, avec un lien Google Maps pour voir à quoi il ressemble aujourd’hui.</p><button class="decorsBack" type="button" id="decorsBack">↑ Retour à la carte chronologique</button></header><div class="decorsFilters" id="decorsFilters" role="group" aria-label="Filtrer les décors par branche"></div><div class="decorsList" id="decorsList"></div></div>';
+  const fb=host.querySelector('#decorsFilters');
+  ENV_FILTERS.forEach(([k,label])=>{
+    const n=k==='all'?zones.length:zones.filter(z=>z.branch===k).length;
+    const b=document.createElement('button'); b.type='button'; b.dataset.filter=k;
+    b.innerHTML=escapeHtml(label)+' <span class="n">('+n+')</span>';
+    b.onclick=()=>{envFilter=k; applyEnvFilter()};
+    fb.append(b);
+  });
+  host.querySelector('#decorsBack').onclick=()=>document.querySelector('#stageMap').scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const list=host.querySelector('#decorsList');
+  zones.forEach((z,i)=>{
+    const br=ENV_BRANCH[z.branch]||ENV_BRANCH.union;
+    const shots=envShotsFor(z);
+    const card=document.createElement('article');
+    card.className='envCard'; card.dataset.branch=z.branch; card.dataset.slug=z.slug; card.style.setProperty('--accent', br.color);
+    const anc=(z.ancestors||[]).map(a=>{
+      const id=ENV_PERSON[a];
+      if(id&&byId(id))return '<button type="button" class="chip envAncPill" data-person="'+id+'" title="Ouvrir la fiche de '+escapeHtml(byId(id).name)+'">'+escapeHtml(a)+'</button>';
+      return '<span class="chip envAncPill">'+escapeHtml(a)+'</span>';
+    }).join('');
+    const maps=(z.maps||[]).map(m=>'<a class="envMapBtn" href="'+escapeHtml(m.url)+'" target="_blank" rel="noopener noreferrer"><span class="pinIco" aria-hidden="true">⌖</span>Voir sur Google Maps → <small>'+escapeHtml(m.label)+'</small></a>').join('');
+    card.innerHTML='<div class="envTop"><span class="envEra">'+escapeHtml(z.era)+'</span><span class="envBranch"><i></i>'+escapeHtml(br.label)+'</span><span class="envNum">'+String(i+1).padStart(2,'0')+' / '+String(zones.length).padStart(2,'0')+'</span></div>'
+      +'<h2>'+escapeHtml(z.title)+'</h2><p class="envSub">'+escapeHtml(z.subtitle)+'</p>'
+      +'<div class="envViewer"><div class="envToggles" role="tablist" aria-label="Choisir l\'image"></div><div class="envShots'+(shots.length===3?' three':'')+'"></div></div>'
+      +'<p class="envStory">'+escapeHtml(z.story)+'</p>'
+      +(anc?'<div class="envAnc"><span class="lbl">Ils y ont vécu</span>'+anc+'</div>':'')
+      +'<div class="envMaps">'+maps+'</div>';
+    const tg=card.querySelector('.envToggles'), sh=card.querySelector('.envShots');
+    shots.forEach((s,j)=>{
+      const t=document.createElement('button'); t.type='button'; t.textContent=s.short; t.dataset.kind=s.kind; t.setAttribute('role','tab');
+      if(j===0)t.classList.add('on');
+      t.onclick=()=>{
+        tg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));
+        sh.querySelectorAll('.envShot').forEach(f=>f.classList.toggle('on',f.dataset.kind===s.kind));
+      };
+      tg.append(t);
+      const fig=document.createElement('figure'); fig.className='envShot'+(j===0?' on':''); fig.dataset.kind=s.kind;
+      fig.innerHTML='<button type="button" aria-label="Agrandir : '+escapeHtml(s.caption)+'"><img src="'+escapeHtml(s.src)+'" alt="'+escapeHtml(s.caption)+'" loading="lazy" decoding="async"><span class="envZoom">⤢ Agrandir</span></button>'
+        +'<figcaption><b>'+escapeHtml(s.label)+'</b>'+escapeHtml(s.caption)+(s.credit?'<br>'+(s.sourceUrl?'<a href="'+escapeHtml(s.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.credit)+'</a>':escapeHtml(s.credit)):'')+'</figcaption>';
+      fig.querySelector('button').onclick=()=>openEnvLightbox(shots, j, z, fig.querySelector('button'));
+      sh.append(fig);
+    });
+    card.querySelectorAll('button.envAncPill').forEach(b=>b.onclick=()=>openPerson(b.dataset.person));
+    list.append(card);
+  });
+  applyEnvFilter();
+}
+function applyEnvFilter(){
+  document.querySelectorAll('#decorsFilters button').forEach(b=>b.classList.toggle('on', b.dataset.filter===envFilter));
+  document.querySelectorAll('#decorsList .envCard').forEach(c=>{c.hidden=!(envFilter==='all'||c.dataset.branch===envFilter)});
+}
+function ensureLightbox(){
+  let lb=document.querySelector('#envLightbox'); if(lb)return lb;
+  lb=document.createElement('div'); lb.id='envLightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Image en plein écran');
+  lb.innerHTML='<div class="lbCount"></div><button class="lbClose" type="button" aria-label="Fermer">×</button><button class="lbNav lbPrev" type="button" aria-label="Image précédente">‹</button><button class="lbNav lbNext" type="button" aria-label="Image suivante">›</button><figure><img alt=""><figcaption></figcaption></figure>';
+  document.querySelector('#app').append(lb);
+  lb.querySelector('.lbClose').onclick=closeEnvLightbox;
+  lb.querySelector('.lbPrev').onclick=()=>stepEnvLightbox(-1);
+  lb.querySelector('.lbNext').onclick=()=>stepEnvLightbox(1);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')closeEnvLightbox()});
+  return lb;
+}
+function openEnvLightbox(shots, idx, z, opener){
+  const lb=ensureLightbox();
+  lbState.items=shots.map(s=>({...s, zone:z.title, era:z.era})); lbState.idx=idx; lbState.opener=opener||null;
+  lb.classList.add('on'); paintEnvLightbox();
+  lb.querySelector('.lbClose').focus({preventScroll:true});
+}
+function paintEnvLightbox(){
+  const lb=document.querySelector('#envLightbox'); if(!lb)return;
+  const s=lbState.items[lbState.idx]; if(!s)return;
+  const img=lb.querySelector('img'); img.src=s.src; img.alt=s.caption;
+  lb.querySelector('figcaption').innerHTML='<b>'+escapeHtml(s.zone)+' · '+escapeHtml(s.era)+'</b>'+escapeHtml(s.label)+' — '+escapeHtml(s.caption)+(s.credit?'<span class="cr">'+(s.sourceUrl?'<a href="'+escapeHtml(s.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.credit)+'</a>':escapeHtml(s.credit))+'</span>':'');
+  lb.querySelector('.lbCount').textContent=(lbState.idx+1)+' / '+lbState.items.length;
+  const multi=lbState.items.length>1;
+  lb.querySelector('.lbPrev').style.display=multi?'':'none'; lb.querySelector('.lbNext').style.display=multi?'':'none';
+}
+function stepEnvLightbox(d){
+  if(!lbState.items.length)return;
+  lbState.idx=(lbState.idx+d+lbState.items.length)%lbState.items.length; paintEnvLightbox();
+}
+function closeEnvLightbox(){
+  const lb=document.querySelector('#envLightbox'); if(!lb||!lb.classList.contains('on'))return false;
+  lb.classList.remove('on');
+  if(lbState.opener&&lbState.opener.focus)lbState.opener.focus({preventScroll:true});
+  return true;
+}
+document.addEventListener('keydown',e=>{
+  const lb=document.querySelector('#envLightbox'); if(!lb||!lb.classList.contains('on'))return;
+  if(e.key==='Escape'){e.stopPropagation(); closeEnvLightbox()}
+  else if(e.key==='ArrowLeft')stepEnvLightbox(-1);
+  else if(e.key==='ArrowRight')stepEnvLightbox(1);
+}, true);
 
 bindPan(document.querySelector('#fanSvg'),'fan');
 bindPan(document.querySelector('#mapSvg'),'map');
