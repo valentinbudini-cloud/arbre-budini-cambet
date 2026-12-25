@@ -220,6 +220,70 @@ a{color:inherit}
 @media(max-width:800px){
   .cousGroup{flex-wrap:wrap;gap:2px 10px}
 }
+
+/* Lieux : frise chronologique */
+#timeBar{position:absolute;z-index:5;left:50%;top:72px;transform:translateX(-50%);width:min(680px,calc(100% - 36px));display:none;flex-direction:column;gap:6px;padding:12px 18px 10px;border-radius:22px;background:rgba(255,253,249,.94);backdrop-filter:blur(16px);border:1px solid rgba(228,221,210,.95);box-shadow:0 12px 34px rgba(44,40,36,.10);color:var(--ink)}
+#timeBar.on{display:flex}
+.tbRow{display:flex;align-items:center;gap:14px}
+.tbBtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s}
+.tbBtn:hover{background:#f6f1e8}
+.tbBtn.primary{background:#3f3a34;border-color:#3f3a34;color:#faf9f6;min-width:104px}
+.tbBtn.primary:hover{background:#2f2b27}
+.tbYear{font:500 46px/1 var(--serif);color:#5a4a3a;font-variant-numeric:tabular-nums;min-width:104px;text-align:center;letter-spacing:.01em}
+.tbCount{flex:1;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+.tbCount b{color:var(--ink);font-weight:600}
+#timeSlider{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;touch-action:none;--p:100%}
+#timeSlider::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#b5654a 0 var(--p),#e4ddd2 var(--p) 100%)}
+#timeSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fffdf9;border:3px solid #b5654a;box-shadow:0 2px 8px rgba(44,40,36,.25)}
+#timeSlider::-moz-range-track{height:6px;border-radius:999px;background:#e4ddd2}
+#timeSlider::-moz-range-progress{height:6px;border-radius:999px;background:#b5654a}
+#timeSlider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fffdf9;border:3px solid #b5654a;box-shadow:0 2px 8px rgba(44,40,36,.25)}
+#timeSlider:focus-visible{outline:2px solid #b5654a;outline-offset:3px;border-radius:999px}
+.tbEras{position:relative;height:18px;margin:0 12px}
+.tbEras button{position:absolute;top:0;transform:translateX(-50%);border:0;background:transparent;padding:0 3px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbEras button::before{content:"";display:block;width:1px;height:4px;margin:0 auto 1px;background:#c9bfb0}
+.tbEras button:hover,.tbEras button.on{color:var(--ink)}
+.tbFoot{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:12px;color:var(--muted);min-height:18px}
+.tbLegend{display:flex;gap:10px;flex:none}
+.tbLegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tbLegend i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid #fffdf9;box-shadow:0 0 0 1px rgba(44,40,36,.12)}
+.tbTicker{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;min-width:0}
+.tbLegend{justify-content:flex-start}
+.tbTicker b{color:#5a4a3a;font-weight:600}
+.pdot{cursor:pointer}
+.pdot .hit{fill:transparent}
+.pdot .core{stroke:#fffdf9;stroke-width:1.4;transition:r .15s}
+.pdot:hover .core,.pdot.sel .core{stroke:#3f3a34;stroke-width:1.8}
+.pdot.fresh .core{animation:dotPop .7s cubic-bezier(.2,.9,.3,1.3) both}
+.pdot .halo{fill:none;stroke-width:1.6;opacity:0;pointer-events:none}
+.pdot.fresh .halo{animation:dotHalo 1.3s ease-out both}
+@keyframes dotPop{0%{transform:scale(.1);opacity:0}60%{transform:scale(1.45);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dotHalo{0%{transform:scale(.4);opacity:.85}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pdot.fresh .core,.pdot.fresh .halo{animation:none}}
+#personPop{position:absolute;z-index:9;display:none;width:236px;padding:12px 14px 12px;background:rgba(255,253,249,.98);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);font-size:13px}
+#personPop.on{display:block}
+#personPop .ppClose{position:absolute;top:8px;right:8px;width:26px;height:26px;font-size:16px;line-height:1}
+#personPop h3{font:500 21px/1.1 var(--serif);margin:3px 22px 4px 0}
+#personPop .ppBranch{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#personPop .ppBranch i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#personPop .meta{margin:2px 0}
+#personPop .chip{margin-top:8px;font-size:12.5px;background:#3f3a34;color:#faf9f6;border-color:#3f3a34}
+@media(max-width:800px){
+  #timeBar{top:68px;width:calc(100% - 20px);padding:10px 12px 8px;gap:4px;border-radius:18px}
+  .tbRow{gap:8px}
+  .tbYear{font-size:38px;min-width:84px}
+  .tbBtn{padding:7px 10px;font-size:12.5px}
+  .tbBtn.primary{min-width:88px}
+  .tbCount{font-size:12px;text-align:right}
+  .tbBtn.primary{min-width:0}
+  .tbFoot{flex-direction:column;align-items:flex-start;gap:2px}
+  .tbTicker{text-align:left;max-width:100%}
+  #personPop{width:220px}
+}
+@media(max-width:380px){
+  .tbYear{font-size:34px;min-width:74px}
+  .tbEras button{font-size:10.5px}
+}
 </style>
 <div id="app">
   <section class="stage on" id="stageTree">
@@ -381,6 +445,7 @@ function show(view){
   renderControls();
   if(view==='tree'){renderTree(); if(!state.fittedFan)fitFan(true)}
   if(view==='map'){renderMap(); if(!state.fittedMap)fitMap()}
+  syncTimeBar();
   if(view==='sources')renderSources();
   if(view==='timeline')renderTimeline();
   if(view==='anecdotes')renderAnecdotes();
@@ -454,6 +519,7 @@ function applyTransform(){
   if(fan)fan.setAttribute('transform',`translate(${state.fan.x} ${state.fan.y}) scale(${state.fan.k})`);
   const map=document.querySelector('#mapWorld');
   if(map)map.setAttribute('transform',`translate(${state.map.x} ${state.map.y}) scale(${state.map.k})`);
+  if(typeof positionPersonPop==='function')positionPersonPop();
   updateZoomLabel();
 }
 
@@ -724,7 +790,8 @@ function renderMap(){
 }
 function drawPins(){
   const g=document.querySelector('#pins'); if(!g)return;
-  const pts=mappedPlaces().map(name=>{
+  ensureTimeBar();
+  const pts=timePlaces().map(name=>{
     const [x,y]=mercator(PLACES[name].lat, PLACES[name].lng);
     return {name, x, y, stats:placeStats(name)};
   });
@@ -774,6 +841,7 @@ function drawPins(){
     }
     openPlace(c.group[0].name);
   });
+  drawPeopleDots();
 }
 function fitToPoints(group){
   const svg=document.querySelector('#mapSvg');
@@ -1260,6 +1328,351 @@ function bindPan(svg, key){
     if(key==='map')drawPins();
   },{passive:false});
 }
+
+/* ---------- Lieux : carte chronologique (curseur temporel + points par personne) ---------- */
+const TIME_MAX=2026;
+const DOT_COLORS={budini:'#b5654a', cambet:'#6f8a72', root:'#c49a4a', union:'#c49a4a', deep:'#a08a70'};
+const DOT_BRANCH_LABEL={budini:'Côté Budini', cambet:'Côté Cambet', root:'Valentin · union des deux familles', union:'Union Budini & Cambet', deep:'Autre branche familiale'};
+let chrono=null;
+const timeState={year:TIME_MAX, prev:TIME_MAX, playing:false, raf:0, last:0, acc:0, fresh:new Set(), freshTimer:0, selected:null};
+
+function chronoYear(e){
+  const s=String(e.sort_year??'').trim();
+  if(/^\d{3,4}$/.test(s))return +s;
+  const m=String(e.date_text||'').match(/\b(1[5-9]\d\d|20\d\d)\b/);
+  return m?+m[1]:null;
+}
+function chronoBranch(id){
+  if(id==='P001'||id==='P002'||id==='P103')return 'union';
+  const b=branchOf(id);
+  return b==='root'?'union':b;
+}
+function buildChrono(){
+  if(chrono)return chrono;
+  const evBy=new Map();
+  D.Events.forEach(e=>(e.person_ids||[]).forEach(id=>{if(!evBy.has(id))evBy.set(id,[]); evBy.get(id).push(e)}));
+  const info=new Map();
+  D.People.forEach(p=>{
+    const es=(evBy.get(p.id)||[]).slice().sort((a,b)=>(chronoYear(a)??9999)-(chronoYear(b)??9999));
+    const births=es.filter(e=>e.event==='Naissance'||e.event==='Baptême');
+    let year=null, basis=null, basisEvent=null;
+    for(const e of births){const y=chronoYear(e); if(y){year=y; basis='naissance'; basisEvent=e; break}}
+    if(year==null){
+      const dated=es.filter(e=>chronoYear(e)!=null);
+      if(dated.length){basisEvent=dated[0]; year=chronoYear(basisEvent); basis='première date connue'}
+    }
+    let place=null, placeBasis=null;
+    for(const e of births){if(e.place&&PLACES[e.place]){place=e.place; placeBasis='naissance'; break}}
+    if(!place){
+      const mapped=es.filter(e=>e.place&&PLACES[e.place]);
+      if(mapped.length){place=mapped[0].place; placeBasis='événement'}
+    }
+    info.set(p.id,{p, year, basis, basisEvent, place, placeBasis, ownPlace:!!place});
+  });
+  // Lieu familial pour les personnes datées sans lieu géocodé : lieu de naissance des enfants, sinon des parents, fratrie ou conjoint.
+  const rel=(id)=>{
+    const kids=childrenOf(id).map(r=>r.to_id);
+    const pars=parentsOf(id).map(r=>r.from_id);
+    const sib=siblingsOf(id).map(r=>r.person_ids.find(x=>x!==id));
+    const spo=spousesOf(id).map(r=>r.person_ids.find(x=>x!==id));
+    return [kids,pars,sib,spo];
+  };
+  info.forEach((r,id)=>{
+    if(r.place||r.year==null)return;
+    for(const group of rel(id)){
+      const cands=group.map(x=>info.get(x)).filter(x=>x&&x.ownPlace).map(x=>x.place);
+      if(cands.length){
+        const cnt={}; cands.forEach(c=>cnt[c]=(cnt[c]||0)+1);
+        r.place=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; r.placeBasis='famille'; break;
+      }
+    }
+  });
+  const dots=[], undated=[], noPlace=[];
+  info.forEach((r,id)=>{
+    if(r.year==null){undated.push(r); return}
+    if(!r.place){noPlace.push(r); return}
+    dots.push({id, name:shortName(r.p), year:r.year, basis:r.basis, basisEvent:r.basisEvent, place:r.place, placeBasis:r.placeBasis, branch:chronoBranch(id)});
+  });
+  dots.sort((a,b)=>a.year-b.year||a.id.localeCompare(b.id));
+  // Décalage en spirale (angle d'or) pour que chaque personne d'une même ville ait son propre point.
+  const byPlace=new Map();
+  dots.forEach(d=>{if(!byPlace.has(d.place))byPlace.set(d.place,[]); byPlace.get(d.place).push(d)});
+  const GA=Math.PI*(3-Math.sqrt(5));
+  byPlace.forEach(list=>{
+    list.forEach((d,i)=>{
+      if(list.length===1){d.dx=0; d.dy=19; return}
+      const rad=15+4.6*Math.sqrt(i+0.5);
+      const a=i*GA-Math.PI/2;
+      d.dx=Math.cos(a)*rad; d.dy=Math.sin(a)*rad;
+    });
+  });
+  const years=dots.map(d=>d.year);
+  const minYear=Math.min(...years);
+  // Première année d'apparition de chaque lieu (événements datés ou personnes placées là).
+  const placeFirst={};
+  mappedPlaces().forEach(name=>{
+    const ys=D.Events.filter(e=>e.place===name).map(chronoYear).filter(y=>y!=null);
+    dots.filter(d=>d.place===name).forEach(d=>ys.push(d.year));
+    placeFirst[name]=ys.length?Math.min(...ys):-Infinity;
+  });
+  chrono={dots, undated, noPlace, minYear, byPlace, placeFirst};
+  return chrono;
+}
+function placeVisibleAt(name, year){
+  const c=buildChrono();
+  const f=c.placeFirst[name];
+  return f==null||f<=year;
+}
+function timePlaces(){
+  return mappedPlaces().filter(n=>placeVisibleAt(n, timeState.year));
+}
+
+function ensureTimeBar(){
+  if(document.querySelector('#timeBar'))return;
+  const c=buildChrono();
+  const bar=document.createElement('div');
+  bar.id='timeBar';
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Frise chronologique de la carte');
+  bar.innerHTML=`<div class="tbRow">
+      <button class="tbBtn primary" id="timePlay" aria-label="Lecture">▶ Lecture</button>
+      <div class="tbYear" id="timeYear">${TIME_MAX}</div>
+      <div class="tbCount" id="timeCount"></div>
+      <button class="tbBtn" id="timeAll" title="Afficher toute la carte">Tout (${TIME_MAX})</button>
+    </div>
+    <input type="range" id="timeSlider" min="${c.minYear}" max="${TIME_MAX}" step="1" value="${TIME_MAX}" aria-label="Année affichée sur la carte">
+    <div class="tbEras" id="timeEras"></div>
+    <div class="tbFoot">
+      <div class="tbLegend"><span><i style="background:${DOT_COLORS.budini}"></i>Budini</span><span><i style="background:${DOT_COLORS.cambet}"></i>Cambet</span><span><i style="background:${DOT_COLORS.deep}"></i>Autres</span><span><i style="background:${DOT_COLORS.union}"></i>Union</span></div>
+      <div class="tbTicker" id="timeTicker"></div>
+    </div>`;
+  document.querySelector('#stageMap').append(bar);
+  const pop=document.createElement('div'); pop.id='personPop'; document.querySelector('#stageMap').append(pop);
+  const eras=[...new Set([c.minYear,1765,1837,1909,TIME_MAX])].filter(y=>y>=c.minYear&&y<=TIME_MAX).sort((a,b)=>a-b);
+  const er=bar.querySelector('#timeEras');
+  eras.forEach(y=>{
+    const b=document.createElement('button'); b.textContent=y; b.dataset.year=y;
+    b.style.left=((y-c.minYear)/(TIME_MAX-c.minYear)*100)+'%';
+    b.onclick=()=>{stopPlay(); setTimeYear(y, true)};
+    er.append(b);
+  });
+  // éviter que les libellés extrêmes débordent
+  const first=er.querySelector('button'), last=er.querySelector('button:last-child');
+  if(first)first.style.transform='translateX(0)';
+  if(last)last.style.transform='translateX(-100%)';
+  const slider=bar.querySelector('#timeSlider');
+  slider.oninput=()=>{stopPlay(); setTimeYear(+slider.value, true)};
+  bar.querySelector('#timePlay').onclick=togglePlay;
+  bar.querySelector('#timeAll').onclick=()=>{stopPlay(); setTimeYear(TIME_MAX, false)};
+  ['pointerdown','wheel','click','dblclick'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation()));
+  ['pointerdown','wheel','click'].forEach(ev=>pop.addEventListener(ev,e=>e.stopPropagation()));
+  // Le glisser-déposer capture le pointeur sur le SVG : le « click » arrive sur le SVG, pas sur le point.
+  // On mémorise donc la cible du pointerdown et on agit au pointerup si la carte n'a pas été déplacée.
+  const svg=document.querySelector('#mapSvg');
+  let downTarget=null;
+  svg.addEventListener('pointerdown',e=>{downTarget=e.target}, true);
+  svg.addEventListener('pointerup',()=>{
+    const t=downTarget; downTarget=null;
+    setTimeout(()=>{
+      if(svg.dataset.dragged==='1'||!t||!t.closest)return;
+      const dot=t.closest('.pdot');
+      if(dot){showPersonPop(dot.dataset.id); return}
+      const pin=t.closest('.pin');
+      if(pin){hidePersonPop(); if(pin.onclick)pin.onclick({stopPropagation(){}}); return} 
+      hidePersonPop();
+    },0);
+  });
+  updateTimeUI();
+}
+function syncTimeBar(){
+  const bar=document.querySelector('#timeBar'); if(!bar)return;
+  bar.classList.toggle('on', state.view==='map');
+  if(state.view!=='map'){stopPlay(); hidePersonPop()}
+}
+function setTimeYear(y, animate){
+  const c=buildChrono();
+  y=Math.max(c.minYear, Math.min(TIME_MAX, Math.round(y)));
+  const prev=timeState.year;
+  timeState.prev=prev;
+  timeState.year=y;
+  if(animate && y>prev){
+    c.dots.forEach(d=>{if(d.year>prev&&d.year<=y)timeState.fresh.add(d.id)});
+    clearTimeout(timeState.freshTimer);
+    timeState.freshTimer=setTimeout(()=>{timeState.fresh.clear(); paintDots(false)}, 1500);
+  }else if(y<prev){
+    timeState.fresh.clear();
+  }
+  if(timeState.selected){
+    const d=c.dots.find(x=>x.id===timeState.selected);
+    if(!d||d.year>y)hidePersonPop();
+  }
+  updateTimeUI();
+  drawPins();
+}
+function updateTimeUI(){
+  const c=buildChrono();
+  const y=timeState.year;
+  const slider=document.querySelector('#timeSlider'); if(!slider)return;
+  slider.value=y;
+  slider.style.setProperty('--p', ((y-c.minYear)/(TIME_MAX-c.minYear)*100)+'%');
+  slider.setAttribute('aria-valuetext', String(y));
+  document.querySelector('#timeYear').textContent=y;
+  const vis=c.dots.filter(d=>d.year<=y);
+  const places=new Set(vis.map(d=>d.place));
+  timePlaces().forEach(n=>places.add(n));
+  const hidden=c.undated.length+c.noPlace.length;
+  document.querySelector('#timeCount').innerHTML=`<b>${vis.length}</b> personne${vis.length>1?'s':''} · <b>${places.size}</b> lieu${places.size>1?'x':''}`+(y>=TIME_MAX&&hidden?`<span class="tbUndated"> · ${hidden} non situées</span>`:'');
+  document.querySelectorAll('#timeEras button').forEach(b=>b.classList.toggle('on', +b.dataset.year===y));
+  const tick=document.querySelector('#timeTicker');
+  const recent=vis.slice(-3).reverse();
+  if(!recent.length)tick.textContent='Faites glisser le curseur vers la droite pour avancer dans le temps.';
+  else tick.innerHTML='<b>Dernières arrivées :</b> '+recent.map(d=>`${escapeHtml(d.name)} (${d.year}, ${escapeHtml(d.place.split(',')[0])})`).join(' · ');
+  const pb=document.querySelector('#timePlay');
+  if(pb){pb.textContent=timeState.playing?'⏸ Pause':'▶ Lecture'; pb.setAttribute('aria-label', timeState.playing?'Pause':'Lecture')}
+}
+function togglePlay(){
+  if(timeState.playing){stopPlay(); return}
+  const c=buildChrono();
+  if(timeState.year>=TIME_MAX){
+    timeState.fresh.clear();
+    timeState.year=c.minYear;
+    c.dots.forEach(d=>{if(d.year===c.minYear)timeState.fresh.add(d.id)});
+    drawPins(); updateTimeUI();
+  }
+  timeState.playing=true; timeState.last=0; timeState.acc=0;
+  updateTimeUI();
+  timeState.raf=requestAnimationFrame(playStep);
+}
+function stopPlay(){
+  if(!timeState.playing)return;
+  timeState.playing=false;
+  cancelAnimationFrame(timeState.raf);
+  updateTimeUI();
+}
+function playStep(ts){
+  if(!timeState.playing)return;
+  if(!timeState.last)timeState.last=ts;
+  const dt=Math.min(250, ts-timeState.last); timeState.last=ts;
+  timeState.acc+=dt;
+  const MS_PER_YEAR=55;
+  if(timeState.acc>=MS_PER_YEAR){
+    const steps=Math.floor(timeState.acc/MS_PER_YEAR); timeState.acc-=steps*MS_PER_YEAR;
+    const next=Math.min(TIME_MAX, timeState.year+steps);
+    setTimeYear(next, true);
+    if(next>=TIME_MAX){stopPlay(); return}
+  }
+  timeState.raf=requestAnimationFrame(playStep);
+}
+
+function drawPeopleDots(){
+  const world=document.querySelector('#mapWorld'); if(!world)return;
+  let g=document.querySelector('#peopleDots');
+  const c=buildChrono();
+  if(!g){
+    g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.id='peopleDots';
+    world.append(g);
+    g.innerHTML=c.dots.map(d=>{
+      const [x,y]=mercator(PLACES[d.place].lat, PLACES[d.place].lng);
+      const col=DOT_COLORS[d.branch]||DOT_COLORS.deep;
+      return `<g class="pdot" data-id="${d.id}" data-year="${d.year}" data-place="${escapeXml(d.place)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+        <g class="off" transform="translate(${d.dx.toFixed(1)} ${d.dy.toFixed(1)})">
+          <circle class="halo" r="6" stroke="${col}"/>
+          <circle class="hit" r="11"/>
+          <circle class="core" r="5.2" fill="${col}"/>
+        </g></g>`;
+    }).join('');
+    g.querySelectorAll('.pdot').forEach(el=>{
+      el.addEventListener('click',e=>{
+        e.stopPropagation();
+        const svg=document.querySelector('#mapSvg');
+        if(svg.dataset.dragged==='1')return;
+        showPersonPop(el.dataset.id);
+      });
+    });
+  }
+  paintDots(true);
+}
+function paintDots(){
+  const g=document.querySelector('#peopleDots'); if(!g)return;
+  const k=state.map.k||1;
+  const y=timeState.year;
+  g.querySelectorAll('.pdot').forEach(el=>{
+    const yr=+el.dataset.year;
+    const vis=yr<=y && placeVisibleAt(el.dataset.place, y);
+    el.style.display=vis?'':'none';
+    const [x,yy]=el.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+    el.setAttribute('transform',`translate(${x} ${yy}) scale(${1/k})`);
+    const fresh=vis&&timeState.fresh.has(el.dataset.id);
+    if(fresh!==el.classList.contains('fresh'))el.classList.toggle('fresh', fresh);
+    el.classList.toggle('sel', timeState.selected===el.dataset.id);
+  });
+}
+function showPersonPop(id){
+  const c=buildChrono();
+  const d=c.dots.find(x=>x.id===id); if(!d)return;
+  const p=byId(id);
+  timeState.selected=id;
+  const pop=document.querySelector('#personPop');
+  const life=lifespan(p);
+  const evs=eventsOf(id);
+  const b=evs.find(e=>e.event==='Naissance');
+  const dd=evs.find(e=>e.event==='Décès'||e.event.startsWith('Décès'));
+  let years='';
+  if(p.privacy==='living')years='Vivant';
+  else{
+    const by=b?(chronoYear(b)||''):'';
+    const dy=dd?(chronoYear(dd)||''):'';
+    years=[by,dy].filter(Boolean).join(' – ');
+  }
+  const basisTxt=d.basis==='naissance'?`Apparaît en ${d.year} (naissance)`:`Apparaît en ${d.year} (${escapeHtml(d.basisEvent?.event||'première date connue')})`;
+  const placeTxt=d.placeBasis==='naissance'?d.place:(d.place+(d.placeBasis==='famille'?' · lieu familial':' · lieu attesté'));
+  const col=DOT_COLORS[d.branch]||DOT_COLORS.deep;
+  pop.innerHTML=`<button class="close ppClose" aria-label="Fermer">×</button>
+    <div class="ppBranch"><i style="background:${col}"></i>${escapeHtml(DOT_BRANCH_LABEL[d.branch]||'Famille')}</div>
+    <h3>${escapeHtml(p.name)}</h3>
+    ${years?`<div class="meta">${escapeHtml(years)}</div>`:''}
+    <div class="meta">${basisTxt}</div>
+    <div class="meta">${escapeHtml(placeTxt)}</div>
+    <div class="meta">${escapeHtml(relationToValentin(id))}</div>
+    <button class="chip" id="ppOpen">Ouvrir la fiche</button>`;
+  pop.classList.add('on');
+  pop.querySelector('.ppClose').onclick=hidePersonPop;
+  pop.querySelector('#ppOpen').onclick=()=>{hidePersonPop(); openPerson(id)};
+  positionPersonPop();
+  paintDots();
+}
+function positionPersonPop(){
+  const pop=document.querySelector('#personPop');
+  if(!pop||!pop.classList.contains('on')||!timeState.selected)return;
+  const c=buildChrono();
+  const d=c.dots.find(x=>x.id===timeState.selected); if(!d)return;
+  const svg=document.querySelector('#mapSvg');
+  const w=svg.clientWidth||innerWidth, h=svg.clientHeight||innerHeight;
+  const [x,y]=mercator(PLACES[d.place].lat, PLACES[d.place].lng);
+  const sx=state.map.x+x*state.map.k+d.dx, sy=state.map.y+y*state.map.k+d.dy;
+  const pw=pop.offsetWidth||230, ph=pop.offsetHeight||150;
+  let left=sx+14, top=sy-ph-12;
+  if(left+pw>w-10)left=sx-pw-14;
+  if(left<10)left=10;
+  if(top<10)top=sy+14;
+  const bar=document.querySelector('#timeBar');
+  if(bar&&bar.classList.contains('on')){
+    const br=bar.getBoundingClientRect(), sr=svg.getBoundingClientRect();
+    const barBottom=br.bottom-sr.top;
+    const barLeft=br.left-sr.left, barRight=br.right-sr.left;
+    const overlapsX=left<barRight+6 && left+pw>barLeft-6;
+    if(overlapsX && top<barBottom+8)top=barBottom+10;
+  }
+  if(top+ph>h-10)top=Math.max(10,h-ph-10);
+  pop.style.left=left+'px'; pop.style.top=top+'px';
+}
+function hidePersonPop(){
+  const pop=document.querySelector('#personPop');
+  if(pop)pop.classList.remove('on');
+  if(timeState.selected){timeState.selected=null; paintDots()}
+}
+
 bindPan(document.querySelector('#fanSvg'),'fan');
 bindPan(document.querySelector('#mapSvg'),'map');
 window.addEventListener('resize',()=>{
