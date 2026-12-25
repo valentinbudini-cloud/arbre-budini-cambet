@@ -1993,7 +1993,7 @@ function drawPeopleDots(){
     g.innerHTML=c.dots.map(d=>{
       const [x,y]=mercator(PLACES[d.place].lat, PLACES[d.place].lng);
       const col=DOT_COLORS[d.branch]||DOT_COLORS.deep;
-      return `<g class="pdot" data-id="${d.id}" data-year="${d.year}" data-place="${escapeXml(d.place)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+      return `<g class="pdot" data-id="${d.id}" data-year="${d.year}" data-place="${escapeXml(d.place)}" data-dx="${d.dx.toFixed(2)}" data-dy="${d.dy.toFixed(2)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
         <g class="off" transform="translate(${d.dx.toFixed(1)} ${d.dy.toFixed(1)})">
           <circle class="halo" r="6" stroke="${col}"/>
           <circle class="hit" r="11"/>
@@ -2011,6 +2011,14 @@ function drawPeopleDots(){
   }
   paintDots(true);
 }
+function dotOffsetMap(dx, dy, k){
+  // dx/dy were designed as screen pixels. Keep a small separation between people
+  // of the same city, but shrink that separation on screen when zoomed out so
+  // dots stay on their city at every zoom level.
+  const kk=k||1;
+  const screenFactor=Math.min(kk, 1)*0.12;
+  return {x: dx*screenFactor/kk, y: dy*screenFactor/kk};
+}
 function paintDots(){
   const g=document.querySelector('#peopleDots'); if(!g)return;
   const k=state.map.k||1;
@@ -2022,11 +2030,11 @@ function paintDots(){
     const disp=vis?'':'none';
     if(el.style.display!==disp)el.style.display=disp;
     if(el.dataset.k!==String(k)){
-      if(el.dataset.ox===undefined){
-        const nums=el.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
-        el.dataset.ox=nums[0]; el.dataset.oy=nums[1];
-      }
-      el.setAttribute('transform',`translate(${el.dataset.ox} ${el.dataset.oy}) scale(${inv})`);
+      // City anchor stays translate(x y). Spiral offsets are applied in map units
+      // on the inner group, and only the dot artwork is counter-scaled around its own center.
+      const off=dotOffsetMap(+(el.dataset.dx||0), +(el.dataset.dy||0), k);
+      const gOff=el.querySelector('.off');
+      if(gOff)gOff.setAttribute('transform',`translate(${off.x.toFixed(3)} ${off.y.toFixed(3)}) scale(${inv})`);
       el.dataset.k=String(k);
     }
     const fresh=vis&&timeState.fresh.has(el.dataset.id);
@@ -2077,7 +2085,8 @@ function positionPersonPop(){
   const svg=document.querySelector('#mapSvg');
   const w=svg.clientWidth||innerWidth, h=svg.clientHeight||innerHeight;
   const [x,y]=mercator(PLACES[d.place].lat, PLACES[d.place].lng);
-  const sx=state.map.x+x*state.map.k+d.dx, sy=state.map.y+y*state.map.k+d.dy;
+  const off=dotOffsetMap(d.dx, d.dy, state.map.k);
+  const sx=state.map.x+(x+off.x)*state.map.k, sy=state.map.y+(y+off.y)*state.map.k;
   const pw=pop.offsetWidth||230, ph=pop.offsetHeight||150;
   let left=sx+14, top=sy-ph-12;
   if(left+pw>w-10)left=sx-pw-14;
