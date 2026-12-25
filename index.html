@@ -235,6 +235,74 @@ a{color:inherit}
 .anecList{margin:.5em 0 0;padding-left:1.2em}
 .anecList li{margin:.3em 0}
 
+
+/* Récit : roman multigénérationnel */
+.recitWrap{max-width:1180px;margin:0 auto}
+.recitHead{max-width:68ch;margin:0 auto;text-align:center}
+.recitHead .kicker{color:#8a6d49;letter-spacing:.22em;font-size:12px}
+.recitHead h1{font:500 clamp(40px,5.4vw,64px)/1.02 var(--serif);margin:.14em 0 .3em;letter-spacing:-.012em}
+.recitHead p{color:var(--muted);font-size:17px;line-height:1.65;margin:0 auto;font-family:var(--serif);font-style:italic;max-width:58ch}
+.recitHead p{font-size:19px}
+.recitOrn{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;color:#b08a5a;font-size:15px}
+.recitOrn::before,.recitOrn::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,#d8c4a4)}
+.recitOrn::after{background:linear-gradient(90deg,#d8c4a4,transparent)}
+.recitWrap .anecStats{max-width:960px;margin:30px auto 26px}
+.recitToc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 34px;max-width:980px}
+.recitToc button{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-pill);padding:8px 15px;min-height:40px;color:var(--muted);font-size:13.5px;font-weight:500;white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;transition:background var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std),border-color var(--t-fast) var(--ease-std),transform var(--t-fast) var(--ease-std)}
+.recitToc button i{font:italic 500 15px/1 var(--serif);color:#a07c4e;font-style:italic}
+.recitToc button:hover{background:#f5efe5;color:var(--ink);border-color:var(--line-strong)}
+.recitToc button:active{transform:scale(.96)}
+.recitToc button.on{background:var(--accent);border-color:var(--accent);color:#faf8f3}
+.recitToc button.on i{color:#e2c79c}
+.recitBook{max-width:760px;margin:0 auto}
+.recitChapter{position:relative;background:linear-gradient(180deg,#fffdf8,#fdfaf3);border:1px solid #e8dfd0;border-radius:22px;padding:46px 56px 34px;box-shadow:var(--shadow-sm);scroll-margin-top:18px;overflow:hidden}
+.recitChapter::before{content:"";position:absolute;left:56px;right:56px;top:0;height:3px;background:linear-gradient(90deg,transparent,#c9a978 20%,#b5654a 50%,#c9a978 80%,transparent);opacity:.75}
+.recitKicker{display:flex;align-items:center;justify-content:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#8a6d49}
+.recitKicker::before,.recitKicker::after{content:"";width:28px;height:1px;background:#d8c4a4}
+.recitChapter h2{font:500 clamp(30px,3.4vw,42px)/1.08 var(--serif);margin:12px 0 6px;text-align:center;letter-spacing:-.005em}
+.recitYears{text-align:center;font:italic 400 19px/1.3 var(--serif);color:var(--muted);margin:0 0 8px}
+.recitYears::after{content:"";display:block;width:46px;height:1px;background:#d8c4a4;margin:18px auto 0}
+.recitText{max-width:66ch;margin:22px auto 0}
+.recitText p{font-family:var(--serif);font-size:20.5px;line-height:1.68;color:#3a332c;margin:0 0 1.05em;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.recitText p:last-child{margin-bottom:0}
+.recitText p.dropcap::first-letter{float:left;font-family:var(--serif);font-weight:600;font-size:4.1em;line-height:.78;padding:.07em .1em 0 0;color:#9c5238}
+.recitText em{font-style:italic}
+.recitPlate{margin:30px auto 8px;max-width:640px;padding:14px 14px 12px;background:#f6f0e5;border:1px solid #e2d6c4;border-radius:14px;box-shadow:inset 0 0 0 6px #fffdf8,var(--shadow-sm)}
+.recitPlate button{display:block;width:100%;padding:0;border:0;background:none;position:relative;border-radius:6px;overflow:hidden}
+.recitPlate img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #e6dccb;background:#fff;transition:transform var(--t-slow) var(--ease-std)}
+.recitPlate button:hover img{transform:scale(1.015)}
+.recitPlate .recitZoom{position:absolute;right:10px;bottom:10px;padding:5px 10px;border-radius:var(--r-pill);background:rgba(30,26,22,.72);color:#faf6ee;font-size:12px;letter-spacing:.02em}
+.recitPlate figcaption{margin:14px 6px 2px;font:italic 400 15.5px/1.5 var(--serif);color:var(--muted);text-align:center}
+.recitPlate figcaption b{display:block;font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8a6d49;margin-bottom:4px}
+.recitFoot{max-width:66ch;margin:28px auto 0;padding-top:16px;border-top:1px solid #ece3d5;display:flex;flex-direction:column;gap:10px}
+.recitRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recitRow .lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-soft);margin-right:4px}
+.recitRow .chip{margin:0;font-size:13px;border-radius:var(--r-pill);min-height:34px;padding:5px 12px}
+.recitRow.src .chip{font-size:12px;color:var(--muted);background:transparent;min-height:30px;padding:3px 10px}
+.recitNext{display:flex;justify-content:flex-end;margin-top:4px}
+.recitNext button{border:0;background:none;color:#7a5a36;font:italic 500 17px/1.2 var(--serif);padding:8px 2px;min-height:40px}
+.recitNext button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9b89e}
+.recitDivider{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 0;color:#b08a5a;font-size:18px}
+.recitDivider::before,.recitDivider::after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,#d8c4a4)}
+.recitDivider::after{background:linear-gradient(90deg,#d8c4a4,transparent)}
+.recitEnd{text-align:center;margin:40px auto 0;color:#8a6d49;font:italic 400 19px/1.5 var(--serif)}
+.recitEnd span{display:block;font-size:22px;margin-bottom:6px}
+@media(max-width:760px){
+  .recitHead{text-align:left}
+  .recitHead p{font-size:17.5px}
+  .recitOrn{justify-content:flex-start;margin-top:18px}
+  .recitOrn::before{display:none}
+  .recitToc{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start;margin:0 -18px 24px;padding:2px 18px 6px;scroll-padding-left:18px}
+  .recitToc::-webkit-scrollbar{display:none}
+  .recitChapter{padding:32px 20px 24px;border-radius:20px}
+  .recitChapter::before{left:20px;right:20px}
+  .recitChapter h2{font-size:30px}
+  .recitText p{font-size:18.5px;line-height:1.66;text-align:left;hyphens:manual}
+  .recitText p.dropcap::first-letter{font-size:3.7em}
+  .recitPlate{padding:9px 9px 10px;box-shadow:inset 0 0 0 4px #fffdf8,var(--shadow-sm)}
+  .recitDivider{margin:22px 0}
+}
+
 /* Cousins */
 .cousWrap{max-width:1180px;margin:0 auto}
 .cousHead{max-width:68ch}
@@ -664,8 +732,7 @@ const TAB_ICONS={
   sources:'<svg class="tabIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
 };
 const MAP_PIN_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-const tabs=[['tree','Arbre'],['timeline','Chronologie'],['map','Lieux'],['anecdotes','Anecdotes'],['cousins','Cousins'],['sources','Sources & pistes']];
-let anecCat='all';
+const tabs=[['tree','Arbre'],['timeline','Chronologie'],['map','Lieux'],['anecdotes','Récit'],['cousins','Cousins'],['sources','Sources & pistes']];
 const tabsEl=document.querySelector('#tabs');
 tabs.forEach(([id,label])=>{
   const b=document.createElement('button');
@@ -1277,135 +1344,131 @@ function renderTimeline(){
   });
   pane.append(wrap);
 }
-const ANEC_CATS=[['all','Toutes'],['egypte','Égypte & Suez'],['italie','Italie'],['savoie','Savoie & Ain'],['diaspora','Diaspora']];
-const ANECDOTES=[
- {n:'I', featured:true, cats:['egypte','italie'], cat:'Égypte & Italie', accent:'#c9a978',
-  title:'Le double mariage d’Ismaïlia et de Porto Recanati (1908)',
-  body:'L’histoire la plus étonnante de la famille. Le 23 février 1908, à la paroisse Saint-François-d’Assise d’Ismaïlia (Égypte), <strong>Luigi Giuseppe Budini</strong> (22 ans) épouse <strong>Clelia Fanesi</strong> (18 ans). Sept mois plus tard, en septembre 1908, leurs propres parents, tous deux veufs — <strong>Domenico Budini</strong> (50 ans) et <strong>Angelica Solazzi</strong> (44 ans) — font publier leurs bans de mariage civil à Porto Recanati. Ils avaient déjà eu deux enfants ensemble à Suez : Aniceto, né en 1904, et Maria, née en 1906. Résultat : le grand-père paternel et la grand-mère maternelle de Dominique Denis Budini étaient aussi mari et femme !',
-  meta:['1908','Ismaïlia & Porto Recanati'], badge:'Attesté par les actes',
-  people:['P104','P105','P119','P122','P129','P130','P004'], sources:['S094','S096','S098']},
- {n:'II', cats:['egypte','italie'], cat:'Mémoire familiale', accent:'#b9a48a',
-  title:'Le mystère résolu de « pharisi / saresi »',
-  body:'Pendant plus d’un siècle, la mémoire familiale a gardé le souvenir d’une aïeule « Angelina », au nom de jeune fille flou, prononcé « pharisi » ou « saresi ». Les actes de 1908 ont levé le voile : il s’agissait en réalité de deux femmes — la mère <strong>Clelia Fanesi</strong> (<em>« pharisi »</em>) et sa propre mère <strong>Angelica Solazzi</strong> (<em>« saresi »</em>) — dont les prénoms et les noms s’étaient fondus au fil des récits transmis de génération en génération.',
-  meta:['1908','Porto Recanati & Ismaïlia'], badge:'Témoignage familial confirmé',
-  people:['P105','P122','P002'], sources:['S002','S094','S096']},
- {n:'III', cats:['italie','egypte'], cat:'Métiers', accent:'#a98f72',
-  title:'Deux générations de cordonniers, de l’Adriatique au canal de Suez',
-  body:'Bien avant l’Égypte, <strong>Aniceto Budini</strong> (1834–1886) exerçait déjà le métier de cordonnier (<em>calzolaio</em>) via Mostarini, à Porto Recanati. Son fils <strong>Domenico</strong> (né en 1858) reprend l’alêne et le cuir, puis traverse la Méditerranée vers Suez et Port-Saïd, sur la route du canal de Suez, tout en gardant des liens étroits avec les Marches.',
-  meta:['1834 – 1908','Porto Recanati, Suez, Port-Saïd'], badge:'Attesté par les actes',
-  people:['P131','P119'], sources:['S099','S095','S097']},
- {n:'IV', cats:['egypte'], cat:'Document d’archives', accent:'#c2b193',
-  title:'Un certificat du Consulat royal d’Italie délivré « gratis per indigenza » (1908)',
-  body:'Le 9 juin 1908, le Consulat royal d’Italie à Port-Saïd délivre à Domenico Budini son certificat d’état libre (n° 70), <em>gratuitement pour cause de pauvreté</em>. Un détail touchant, qui témoigne de la vie modeste des artisans italiens installés le long du canal de Suez au début du XX<sup>e</sup> siècle.',
-  meta:['9 juin 1908','Port-Saïd, Égypte'], badge:'Scan original',
-  people:['P119'], sources:['S095']},
- {n:'V', cats:['egypte','italie'], cat:'Destins', accent:'#b39a86',
-  title:'Le tragique été 1891, via Carbone n° 13',
-  body:'La petite <strong>Matilde Budini</strong>, née à Suez vers 1887, meurt à Porto Recanati le 6 juillet 1891, à l’âge de 4 ans — deux jours seulement après sa mère <strong>Giacoma Grilli</strong> (décédée le 4 juillet 1891). Son acte de décès rappelle les allers-retours constants de la famille entre l’Égypte et la côte adriatique.',
-  meta:['4 – 6 juillet 1891','Porto Recanati'], badge:'Scan original',
-  people:['P127','P120','P119'], sources:['S097']},
- {n:'VI', cats:['italie','egypte'], cat:'Vie quotidienne', accent:'#a9b49c',
-  title:'Tisserande, propriétaire, cordonnier : les métiers des Marches',
-  body:'Autour des cordonniers Budini, les registres d’état civil laissent entrevoir la vie quotidienne d’un bourg côtier italien du XIX<sup>e</sup> siècle : <strong>Vincenza Budini</strong> (née en 1864), sœur de Domenico, était tisserande (<em>tessitrice</em>), tandis qu’<strong>Angelica Solazzi</strong> est dite ménagère (<em>massaia</em>) et propriétaire (<em>possidente</em>). Plus haut encore, les actes de décès font apparaître une génération née vers 1785–1800 : <strong>Vincenzo Grilli</strong>, pêcheur (<em>pescatore</em>) de Porto Recanati, décédé le 12 juillet 1901 à 77 ans, était le fils de <strong>Pasquale Grilli</strong> et d’<strong>Agata Giri</strong> — encore le nom Giri, comme Filomena Giri, l’épouse d’Aniceto Budini. <strong>Caterina (Sabina) Capozucchi</strong>, ménagère elle aussi, décédée le 24 septembre 1898 à 78 ans, était la fille de <strong>Ciriaco Capozucchi</strong> et de <strong>Maria Mobili</strong>.',
-  meta:['vers 1785 – début du XX<sup>e</sup> siècle','Porto Recanati, Recanati & Suez'], badge:'Attesté par les actes',
-  people:['P133','P122','P131','P135','P157','P158','P138','P162','P163'], sources:['S099','S096','S110','S112']},
- {n:'VII', cats:['savoie'], cat:'Branche maternelle', accent:'#9fb096',
-  title:'Plus de quatre siècles d’enracinement alpin côté Cambet & Bonnival (dès ~1590)',
-  body:'Si la branche Budini raconte une épopée méditerranéenne entre l’Italie, l’Égypte et la France, la branche maternelle de Bruno — les Cambet, Bonnival, Guérin et Morel — plonge ses racines sur plus de quatre siècles dans les villages de Savoie et de l’Ain, jusque vers 1590, avant de passer par Dagneux et Lyon, puis Eaubonne.',
-  meta:['vers 1590 → XX<sup>e</sup> siècle','Savoie, Ain, Dagneux, Lyon, Eaubonne'], badge:'Arbres & registres paroissiaux',
-  people:['P012'], sources:['S004']},
- {n:'VIII', cats:['diaspora','italie'], cat:'Diaspora', accent:'#9aa9b3',
-  title:'Des Budini de Porto Recanati jusqu’en Australie',
-  body:'Depuis un tout petit territoire autour de <strong>Porto Recanati</strong> et de <strong>Loreto</strong>, dans les Marches, le nom Budini a voyagé loin : en <strong>Égypte</strong> (Suez, Ismaïlia, Port-Saïd), puis en <strong>France</strong> (Eaubonne, Saint-Gratien, Marseille, Rennes). La famille garde aussi le souvenir de cousins en <strong>Australie</strong>, notamment le cousin <strong>Italo Budini</strong>, né en 1937. D’autres Budini apparaissent en Argentine, mais aucun lien avec la lignée de Valentin n’est établi à ce jour.',
-  meta:['XIX<sup>e</sup> – XXI<sup>e</sup> siècle','Italie, Égypte, France, Australie'], badge:'Témoignage familial & registres',
-  people:['P106','P006','P004'], sources:['S002','S012']},
- {n:'IX', cats:['italie','egypte','savoie'], cat:'Aujourd’hui', accent:'#c9bda9',
-  title:'Une histoire vivante qui continue de s’écrire',
-  body:'Le 24 décembre 2026, la mairie d’Eaubonne a délivré la copie intégrale de l’acte de décès de <strong>Dominique Denis Budini</strong> (1990, acte n° 555). Elle confirme ce que les registres d’Ismaïlia laissaient voir : ses parents sont <strong>Louis Budini</strong> et <strong>Amélie Fanesi</strong>, et il était domicilié au <strong>4, Avenue Jeanne d’Arc, à Saint-Gratien</strong>. Les demandes adressées à la commune de Porto Recanati et à l’Archivio di Stato di Macerata sont toujours en attente ; chaque réponse pourra apporter de nouveaux noms, de nouvelles dates et de nouvelles histoires à cet atlas.',
-  meta:['24 décembre 2026','Eaubonne, Saint-Gratien'], badge:'Acte officiel reçu',
-  people:['P004','P104','P105'], sources:['S100','S087','S088']},
- {n:'X', cats:['egypte'], cat:'Égypte & canal de Suez', accent:'#c9a978',
-  title:'Quatre enfants nés le long du canal de Suez (1909–1916)',
-  body:'<strong>Luigi Giuseppe Budini</strong> et <strong>Clelia (Emilia / Amélie) Fanesi</strong> ont eu quatre enfants, tous nés le long du canal de Suez : <strong>Dominique Denis</strong>, né le 15 mai 1909 à Ismaïlia ; <strong>Giuseppe</strong>, né le 20 novembre 1911 et déclaré au consulat d’Italie à Port-Saïd ; <strong>Giacomina Iolanda</strong>, née le 22 juin 1913 et déclarée au consulat d’Italie à Suez, qui porte le prénom de sa grand-mère Giacoma Grilli ; et <strong>Jacqueline</strong>, née le 22 mars 1916 à Ismaïlia. Dominique fut baptisé à la paroisse Saint-François-de-Sales (église latine d’Ismaïlia) : son parrain, <strong>Dionisio Gurri</strong>, lui a donné son deuxième prénom, Dionisio, devenu Denis en France.',
-  meta:['1909 – 1916','Ismaïlia, Port-Saïd, Suez'], badge:'Attesté par les actes',
-  people:['P004','P141','P142','P006','P104','P105'], sources:['S093','S101','S102','S012']},
- {n:'XI', cats:['italie','egypte'], cat:'Métiers & destins', accent:'#b39a86',
-  title:'Cordiers, tailleur, poissonnières et cordonniers : le tragique destin de Giovanni Battista Fanesi (1889)',
-  body:'Les registres des Marches font revivre tout un monde de métiers : deux générations de cordiers (<em>cordari</em>), <strong>Pietro Fanesi</strong> et son fils <strong>Giovanni Battista</strong> ; un tailleur (<em>sarto</em>), <strong>Angelo Solazzi</strong> ; des poissonnières (<em>pescivendole</em>), <strong>Pazienza Cittadini</strong> et <strong>Annunziata Budini</strong> ; et les cordonniers Budini. Le 23 octobre 1888, Giovanni Battista Fanesi fait publier ses bans de mariage avec <strong>Angelica Solazzi</strong>. Il meurt le 13 avril 1889 à Recanati, à seulement 27 ans, deux mois avant la naissance de leur fille Clelia. Deux ans plus tard, en juillet 1891, le cordonnier <strong>Domenico Budini</strong> perd sa femme Giacoma Grilli et sa petite fille Matilde. C’est ainsi que les deux jeunes veufs, Angelica et Domenico, se sont retrouvés, jusqu’au double mariage de 1908.',
-  meta:['1888 – 1908','Recanati & Porto Recanati'], badge:'Attesté par les actes',
-  people:['P121','P143','P144','P137','P151','P122','P119','P105'], sources:['S103','S104','S105','S106','S107','S108']},
- {n:'XII', cats:['egypte'], cat:'Égypte & Suez', accent:'#c9a978',
-  title:'La paroisse franciscaine d’Ismaïlia & la vie quotidienne sur le canal de Suez (1864–1956)',
-  body:'La paroisse où <strong>Dominique Denis Budini</strong> fut baptisé en 1909 a toute une histoire. La première église <strong>Saint-François-de-Sales d’Ismaïlia</strong> fut achevée le 22 mai 1864 pour la Compagnie du canal de Suez. Jusqu’en 1956, la paroisse fut tenue par 26 curés franciscains, et les sermons comme le bulletin paroissial y étaient donnés en italien — signe de l’importance de la communauté italienne le long du canal. Les rapports consulaires de 1901 montrent que les trois quarts des Italiens du canal étaient des ouvriers ; à Ismaïlia, un ouvrier italien gagnait 5 à 8 francs par jour. Dès 1896, une société italienne de secours mutuel y avait été fondée pour venir en aide aux familles dans le besoin. C’est dans ce monde d’artisans et d’ouvriers italiens que grandirent Luigi, Clelia et leurs enfants.',
-  meta:['1864 – 1956','Ismaïlia, Égypte'], badge:'Sources historiques',
-  people:['P004','P104','P105'], sources:['S093','S116','S117']},
- {n:'XIII', cats:['savoie'], cat:'Savoie & Ain', accent:'#9fb096',
-  title:'De la Savoie aux rues de Lyon : deux siècles d’adresses Cambet (1760–1921)',
-  body:'Côté Cambet, l’histoire familiale se lit aussi adresse par adresse. Tout commence autour du lac d’Aiguebelette, où naissent <strong>Françoise (Chambaz) Cambet</strong> (9 octobre 1760) et son frère <strong>François Cambet</strong> (1765–1845), cultivateur, journalier et manouvrier à Domessin, remarié en 1812 à La Bridoire. Leur fils <strong>Victor François</strong> s’installe à Lyon : manœuvre, il habite rue Sainte-Hélène lors de son mariage en 1832, puis au 9 rue de la Charité en 1847, où il fonde le commerce de faïences et de cristaux qui deviendra la Maison Cambet. Son fils <strong>Jean Baptiste</strong> (1837–1915) devient marchand de porcelaines. Deux générations plus tard, <strong>Joseph Cambet</strong>, employé, habite au 8 quai de Bondy lors de son mariage en 1919, puis au 15 rue Philippe de la Salle au recensement de 1921. Du journalier savoyard au marchand lyonnais : une ascension sociale suivie de rue en rue.',
-  meta:['1760 – 1921','Aiguebelette-le-Lac, Domessin, Lyon'], badge:'Arbres publics Geneanet',
-  people:['P164','P030','P028','P023','P018'], sources:['S114','S033','S115','S029','S025']},
- {n:'XIV', featured:true, cats:['savoie'], cat:'Savoie & Ain', accent:'#b9a48a',
-  title:'La Maison Cambet à Lyon : 150 ans de porcelaine et cristaux, rue de la Charité (1837–1994)',
-  image:'assets/carte-cambet-1934.jpg',
-  imageAlt:'Carte publicitaire Cambet, céramiste-verrier, 13 rue de la Charité à Lyon, 25 mai 1934',
-  caption:'Carte publicitaire de la Maison Cambet, « céramiste-verrier, 13, rue de la Charité à Lyon », datée du 25 mai 1934 et annonçant la vente réclame du 1er au 15 juin. Source : Delcampe.',
-  body:'Tout part d’un jeune Savoyard arrivé à Lyon. En 1832, <strong>Victor François Cambet</strong>, venu de Domessin, est simple <em>manœuvre</em> rue Sainte-Hélène. Cinq ans plus tard, en 1837, il est déjà <em>marchand de faïence</em> au <strong>9 rue de la Charité</strong> ; en 1863, il est <em>marchand de cristaux</em> au <strong>13 rue de la Charité</strong>. Son fils <strong>Jean Baptiste Cambet</strong> (1837–1915), d’abord employé au n° 13, devient négociant et marchand de porcelaines. La maison vendait de la vaisselle et des objets pour la table et la maison : une carte publicitaire du 25 mai 1934, signée « CAMBET — CÉRAMISTE-VERRIER », annonce la grande <em>vente réclame</em> annuelle du 1er au 15 juin, avec « services de table du meilleur marché au plus somptueux, services rustiques, verres et cristaux, vases, statues et bibelots, tous articles de première qualité » et des rabais de 10 à 40 %. Au XXe siècle, la société CAMBET exploite les <strong>11 et 13 rue de la Charité</strong>, une boutique « Cambet Contemporain » au <strong>10 rue de la Charité</strong> et un magasin au <strong>24 rue Auguste Comte</strong> (depuis 1979). « Cambet Contemporain » ferme fin 1993, les autres établissements fin 1994, et le fonds est vendu aux enchères par le commissaire-priseur lyonnais <strong>Jean-Claude Anaf</strong>, comme le montrent quatre photographies conservées par la Bibliothèque municipale de Lyon. <strong>Pourquoi une vente aux enchères ?</strong> Aucune source publique consultée (fiches d’entreprise, BODACC, notices des photographies) n’en donne la raison exacte : on ne peut donc pas dire s’il s’agissait d’une liquidation judiciaire, d’une cessation d’activité ou d’un départ à la retraite. Ce qui est certain, c’est qu’une maison née d’un manœuvre savoyard aura tenu la rue de la Charité pendant plus de 150 ans.',
-  meta:['1837 – 1994','Lyon 2e, rue de la Charité'], badge:'Carte de 1934 & registres d’entreprise',
-  people:['P028','P023','P021','P018'], sources:['S118','S119','S018','S128']},
- {n:'XV', cats:['savoie'], cat:'Savoie & Ain', accent:'#9fb096',
-  title:'Porcelaines de Limoges estampillées « Cambet à Lyon » : des pièces encore aux enchères aujourd’hui',
-  body:'La Maison Cambet était assez réputée pour que de grandes manufactures de Limoges apposent sur leurs porcelaines un tampon de revendeur co-signé <strong>« Cambet à Lyon »</strong>, notamment <strong>Haviland &amp; Co.</strong> et <strong>Charles Ahrenfeldt</strong> ; certaines pièces Art déco portent même la mention <strong>« Cambet – Lyon – Vichy »</strong>. Et oui, on peut encore en acheter aujourd’hui, chez les antiquaires comme en vente aux enchères :<ul class="anecList"><li><a href="https://www.proantic.com/1350038-service-a-dessert-porcelaine-haviland-cambet.html" target="_blank" rel="noopener">Service à dessert Haviland–Cambet</a> (12 assiettes et un plat), 140 € sur Proantic</li><li><a href="https://vintagefrenchfinds.com/en/product/anciennes-theiere-et-sucrier-art-deco-en-porcelaine-maison-cambet-lyon/" target="_blank" rel="noopener">Théière et sucrier Art déco « Cambet – Lyon – Vichy »</a>, sur Vintage French Finds</li><li><a href="https://www.bibelotandco.fr/en/large-porcelain-candy-box-cambet-lyon-hand-painted-decoration-360686" target="_blank" rel="noopener">Grande bonbonnière peinte à la main Cambet Lyon</a>, sur Bibelot &amp; Co</li><li><a href="https://www.barnebys.se/auktioner/objekt/haviland-co-limoges-cambet-lyon-coffee-set-for-10-29-porcelain-jqtwgbt-623670038" target="_blank" rel="noopener">Service à café Haviland pour Cambet Lyon</a>, vendu en novembre 2025 (Barnebys)</li><li><a href="https://www.debaecque.fr/lot/155225/26192844-limoges-and-cambet-lyon-partie-de-service-de-table-en" target="_blank" rel="noopener">Partie de service de table de 67 pièces</a>, vendue 100 € chez Debaecque à Lyon</li><li><a href="https://www.richardmdv.com/lot/161864/27946380-maison-cambet-service-de-verre-a-pied-dont-12-verr" target="_blank" rel="noopener">Service de verres à pied Maison Cambet</a>, estimé 80–100 €, et <a href="https://www.richardmdv.com/lot/92151/9050424-deux-canards-un-en-fonte-de-la-maison-cambet-a-lyon-et-un" target="_blank" rel="noopener">un canard en fonte Maison Cambet</a> (Richard MDV)</li></ul>Les prix et disponibilités changent : ce sont des exemples relevés le 24 décembre 2026.',
-  meta:['Limoges · Lyon · Vichy','Antiquaires & enchères'], badge:'Pièces du marché actuel',
-  people:['P023','P028'], sources:['S120','S121','S122','S123','S129']}
-];
 function el(tag, cls, html){const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e}
+/* ---------- Récit : le roman multigénérationnel des Budini & des Cambet ---------- */
+const RECIT=[
+ {id:'ch1', num:'I', toc:'Savoie', years:'1740 – 1830', title:'La terre de Savoie',
+  paras:[
+   'Au pied des collines qui entourent le lac d’Aiguebelette, en Savoie, les registres gardent la trace des plus anciens Cambet connus de la lignée. Le plus ancien ancêtre documenté, <em>Pierre Cambet</em>, inscrit sous le nom de Chambaz Cambet, meurt en août 1772. Un autre porteur du même double nom, François Chambaz Cambet, né après 1680 et mort avant 1740 à Aiguebelette-le-Lac, apparaît dans les relevés : le lien direct avec Pierre n’est pas prouvé, mais la famille était implantée dans ce village dès la fin du XVII<sup>e</sup> siècle. Plus haut encore, les ascendances Cambet, Guérin et Morel remontent, dans les arbres publics et les registres paroissiaux, jusque vers 1590.',
+   'C’est à Aiguebelette-le-Lac que naît, le 18 mars 1765, <em>François Cambet</em>, frère cadet de Françoise, née le 9 octobre 1760. Les actes le disent tour à tour cultivateur, journalier et manouvrier. Le 16 juillet 1795, à Domessin, il épouse <em>Marguerite Blanc Laiguille</em> — l’acte la nomme Marguerite Leguille —, âgée de vingt ans, fille de Pierre Leguille et de Marie Combe, et manouvrière à Domessin. De leur union naissent notamment François (1795–1811), <em>Victor François</em>, le 18 juillet 1802 à Domessin, Claude (1805) et Jean Baptiste (1808).',
+   'Le 19 février 1812, Marguerite meurt au hameau des Aléras, à Domessin ; elle avait trente-sept ans. Trois mois plus tard, le 19 mai 1812, François se remarie à La Bridoire avec Marie Fiolet dite Cabrot, dont il aura encore Marianne (1813–1873) et Marie (1816). Il meurt le 30 mars 1845 à Domessin et y est inhumé le lendemain. Autour du lac, la vie se mesure ainsi aux saisons, aux travaux de la terre et aux registres de la paroisse.',
+   'C’est leur fils Victor François qui quitte les collines savoyardes pour Lyon, où il arrive comme journalier. Le 8 novembre 1832, il y épouse <em>Josephte Pioz</em>, née le 24 décembre 1802 au bord du même lac : FamilySearch la dit née au Pont-de-Beauvoisin, les arbres Geneanet à Lépin-le-Lac, deux lieux voisins d’Aiguebelette. À son mariage, Victor François est dit <em>manœuvre</em> et demeure rue Sainte-Hélène ; l’un des témoins est son cousin Joseph Cambet, homme de confiance, place du Collège. Avec ce jeune couple, l’histoire des Cambet quitte la terre de Savoie pour les rues de Lyon.'
+  ],
+  people:['P048','P164','P030','P034','P028','P027'], sources:['S041','S033','S124','S034','S114','S031','S004']},
+ {id:'ch2', num:'II', toc:'Maison Cambet', years:'1832 – 1994', title:'La Maison Cambet à Lyon',
+  plate:true,
+  paras:[
+   'En 1832, <em>Victor François Cambet</em> n’est encore qu’un manœuvre de la rue Sainte-Hélène. Cinq ans plus tard, en 1837, il est déjà <em>marchand de faïence</em> au 9 rue de la Charité, adresse où il demeure encore en 1847 ; en 1863, il est <em>marchand de cristaux</em> au 13 rue de la Charité. Du journalier savoyard au marchand lyonnais, l’ascension se lit adresse par adresse. Victor François meurt le 8 avril 1870 à Lyon 2<sup>e</sup>. De son mariage avec Josephte Pioz étaient nés notamment Marie Magdeleine (1834), Suzanne (1835), Jean Baptiste (1837–1915) et Joseph, décédé vers 1875.',
+   '<em>Jean Baptiste Cambet</em> épouse le 18 août 1863 <em>Anne Marie (Marianne) Guérin</em>, propriétaire à Dagneux, dans l’Ain. Il est alors employé au 13 rue de la Charité, dans le commerce de cristaux de son père, puis devient négociant et marchand de porcelaines. Marianne, domiciliée au 6 rue de la Charité, en face du magasin, meurt vers le 2 juillet 1891 et elle est inhumée à Dagneux le 4 juillet. Jean Baptiste, père de neuf enfants, meurt le 18 janvier 1915 à Lyon 2<sup>e</sup> et il est inhumé à Dagneux le 20 janvier. Pour les Cambet de Lyon, Dagneux demeure ainsi le lieu des biens et des sépultures.',
+   'La maison vendait de la vaisselle et des objets pour la table et la maison. Elle était assez réputée pour que de grandes manufactures de Limoges, notamment <em>Haviland &amp; Co.</em> et <em>Charles Ahrenfeldt</em>, apposent sur leurs porcelaines un tampon de revendeur co-signé <em>« Cambet à Lyon »</em> ; certaines pièces Art déco portent même la mention <em>« Cambet – Lyon – Vichy »</em>. Une carte publicitaire datée du 25 mai 1934, signée « CAMBET — CÉRAMISTE-VERRIER, 13, rue de la Charité à Lyon », annonce la grande <em>vente réclame</em> annuelle du 1<sup>er</sup> au 15 juin : « services de table du meilleur marché au plus somptueux, services rustiques, verres et cristaux, vases, statues et bibelots, tous articles de première qualité », avec des rabais de 10 à 40 %.',
+   'Le 12 septembre 1929, à Lyon, un double mariage unit la famille : <em>Joseph Guy Cambet</em> épouse Jeanne Janand, et sa sœur <em>Marie Antoinette Cambet</em> épouse Jean Marie Eugène Janand, le même jour — un second double mariage dans l’histoire familiale, vingt et un ans après celui des Budini en Égypte. Au XX<sup>e</sup> siècle, la société CAMBET exploite les 11 et 13 rue de la Charité, une boutique « Cambet Contemporain » au 10 rue de la Charité et, depuis 1979, un magasin au 24 rue Auguste Comte. « Cambet Contemporain » ferme fin 1993, les autres établissements fin 1994, et le fonds est vendu aux enchères par le commissaire-priseur lyonnais Jean-Claude Anaf, comme le montrent quatre photographies conservées par la Bibliothèque municipale de Lyon. Aucune source publique consultée n’en donne la raison exacte. Ce qui est certain, c’est qu’une maison née d’un manœuvre savoyard aura tenu la rue de la Charité pendant plus de cent cinquante ans.'
+  ],
+  people:['P028','P027','P023','P021','P009','P008','P011','P007'], sources:['S115','S118','S119','S018','S128','S120','S121','S129','S082','S083']},
+ {id:'ch3', num:'III', toc:'Adriatique', years:'1820 – 1891', title:'L’Adriatique des métiers de la main',
+  paras:[
+   'De l’autre côté des Alpes, sur la côte adriatique des Marches, le plus ancien Budini connu de la lignée directe est <em>Pierdomenico Budini</em>, né vers 1800–1810, époux de <em>Francesca Morsica</em>. Leur fils <em>Aniceto</em>, né en 1834 à Porto Recanati, est cordonnier — <em>calzolaio</em> — et épouse <em>Filomena Giri</em>. Le couple a au moins huit enfants, nés sur vingt-deux ans : Domenico (1858), Vincenza (1864), Francesca (1866), Vincenzo (1868), les jumeaux Gilberto et Rosa (1877), Teresa (1880) et Luigi. Aniceto meurt le 10 octobre 1886 à Porto Recanati, via Mostarini, vers le n° 119 ; son acte de décès nomme ses parents, Pierdomenico et Francesca.',
+   'Autour des cordonniers, les registres d’état civil font revivre tout un monde de métiers de la main. <em>Annunziata Budini</em>, sœur aînée d’Aniceto née vers 1824, est poissonnière — <em>pescivendola</em> — et épouse de Domenico Basili. Vincenza, sœur de Domenico, est tisserande — <em>tessitrice</em>. <em>Pietro Fanesi</em> est cordier — <em>cordaro</em> — comme son fils Giovanni Battista, et son épouse <em>Pazienza Cittadini</em> est poissonnière. <em>Vincenzo Grilli</em>, pêcheur — <em>pescatore</em> —, est le père de Giacoma ; <em>Angelo Solazzi</em>, tailleur — <em>sarto</em> —, est le père d’Angelica.',
+   '<em>Domenico Budini</em>, né le 18 février 1858 à Porto Recanati, reprend l’alêne et le cuir de son père. Le 17 janvier 1879, il épouse à Porto Recanati <em>Giacoma (Giacomina) Grilli</em>, née en 1861 à Recanati. Le couple vit un temps en Égypte : leur fils Luigi Giuseppe naît à Suez le 29 mars 1885, et leur fille Matilde vers 1887. De leur côté, les Fanesi connaissent un deuil précoce : le 23 octobre 1888, Giovanni Battista Fanesi fait publier ses bans de mariage avec Angelica Solazzi ; il meurt le 13 avril 1889 à Recanati, à seulement vingt-sept ans, deux mois avant la naissance de leur fille Clelia, le 27 juin 1889.',
+   'L’année 1891 frappe ces familles coup sur coup. Le 10 février, le tailleur Angelo Solazzi meurt à Recanati, à soixante-douze ans ; le 7 mars, la poissonnière Pazienza Cittadini y meurt à son tour, à soixante et un ans. Puis vient l’été : le 4 juillet 1891, Giacoma Grilli meurt à Porto Recanati, et deux jours plus tard, le 6 juillet, sa petite fille <em>Matilde</em>, âgée de quatre ans, meurt via Carbone n° 13. Domenico est veuf ; Angelica l’était depuis 1889. Leurs chemins finiront par se rejoindre, jusqu’au double mariage de 1908.'
+  ],
+  people:['P139','P140','P131','P132','P151','P133','P143','P144','P121','P135','P137','P119','P120','P127','P122'], sources:['S099','S109','S108','S105','S106','S103','S104','S107','S097','S095']},
+ {id:'ch4', num:'IV', toc:'Suez & 1908', years:'1885 – 1916', title:'Le Canal de Suez et le double mariage de 1908',
+  paras:[
+   'Les actes attestent la présence de la famille en Égypte, de la naissance de Luigi à Suez en 1885 à celle de Jacqueline à Ismaïlia en 1916, entre les trois villes du canal : Suez, Port-Saïd et Ismaïlia. <em>Luigi Giuseppe Budini</em> naît le 29 mars 1885 à Suez, fils de Domenico, cordonnier, et de Giacoma Grilli. Bruno se souvenait que le père de Dominique était cordonnier à Ismaïlia ; les actes rattachent ce métier au grand-père et à l’arrière-grand-père. Sur les déclarations consulaires de 1911 et 1913, le métier de Luigi semble se lire <em>pescatore</em>, pêcheur, mais l’écriture est pâle : la lecture reste prudente.',
+   'Le 23 février 1908, à la paroisse Saint-François-d’Assise d’Ismaïlia, Luigi — nommé <em>Aloysius Joseph</em> dans l’acte latin —, âgé de vingt-deux ans, épouse <em>Clelia Fanesi</em>, dix-huit ans, fille de feu Giovanni Battista Fanesi et d’Angelica Solazzi. Le 9 juin 1908, le Consulat royal d’Italie à Port-Saïd délivre à Domenico son certificat d’état libre (n° 70), <em>gratuitement pour cause de pauvreté</em> — <em>gratis per indigenza</em>. Veuf, Domenico s’était uni à Angelica, veuve elle aussi ; leurs enfants Aniceto (1904) et Maria (1906) étaient nés à Suez.',
+   'Du 6 au 17 septembre 1908, les publications de mariage de <em>Domenico Budini</em>, cinquante ans, et d’<em>Angelica Solazzi</em>, quarante-quatre ans, sont affichées à Porto Recanati : sept mois après le mariage de leurs enfants. C’est le <em>double mariage de 1908</em>. Le grand-père paternel et la grand-mère maternelle de Dominique Denis étaient ainsi aussi mari et femme. Bruno rapportait que les parents s’étaient mariés entre eux et que leurs enfants respectifs s’étaient aussi mariés entre eux ; les actes l’ont confirmé. Ils ont aussi levé le voile sur un souvenir de famille : l’aïeule « Angelina », dont le nom de jeune fille se prononçait « pharisi » ou « saresi », réunissait en réalité deux femmes, Clelia Fanesi et sa mère Angelica Solazzi.',
+   '<em>Dominique Denis</em> naît le 15 mai 1909 à Ismaïlia et il est baptisé à la paroisse Saint-François-de-Sales, l’église latine de la ville ; son parrain, Dionisio Gurri, lui donne son deuxième prénom, Dionisio, devenu Denis en France, et sa marraine se nomme Brunina. Suivent <em>Giuseppe</em>, né le 20 novembre 1911 et déclaré au consulat d’Italie à Port-Saïd ; <em>Giacomina Iolanda</em>, née le 22 juin 1913 et déclarée au consulat d’Italie à Suez, qui porte le prénom de sa grand-mère Giacoma ; et <em>Jacqueline</em>, née le 22 mars 1916 à Ismaïlia. La première église Saint-François-de-Sales d’Ismaïlia avait été achevée le 22 mai 1864 pour la Compagnie du canal de Suez ; jusqu’en 1956, la paroisse fut tenue par vingt-six curés franciscains, et les sermons comme le bulletin paroissial y étaient donnés en italien, signe de l’importance de la communauté italienne le long du canal.'
+  ],
+  people:['P104','P105','P119','P122','P129','P130','P004','P141','P142','P006'], sources:['S094','S095','S096','S098','S093','S101','S102','S012','S116','S002']},
+ {id:'ch5', num:'V', toc:'Ardèche & Dagneux', years:'1881 – 1924', title:'L’Ardèche, la Grande Guerre et Dagneux',
+  paras:[
+   'Sur les bords du Rhône, en Ardèche, <em>Marie Madeleine Bonnival</em> naît le 19 septembre 1881 à Bourg-Saint-Andéol, fille d’Augustin Bonnival et de Sophie Marie Louise Fermond. Son frère <em>André Bonnival</em>, né le 25 janvier 1883 dans la même ville et marié à Hélène Bert, est dit « soldat mort pour la France » ; un relevé Geneanet indique son décès le 6 septembre 1914, au début de la Grande Guerre.',
+   '<em>Joseph Cambet</em>, né le 29 décembre 1875 à Lyon 2<sup>e</sup>, employé et l’un des neuf enfants de Jean Baptiste Cambet, appartient à la classe 1895 ; les arbres publics le disent décoré de la <em>Croix de Guerre 1914-1918</em>. Le 19 novembre 1919, un contrat de mariage est signé devant M<sup>e</sup> Lagoutte à Montluel. Le 2 décembre 1919, Joseph épouse Marie Madeleine à Lyon 4<sup>e</sup>. Il demeure alors au 8 quai de Bondy, puis au 15 rue Philippe de la Salle, à Lyon 4<sup>e</sup>, lors du recensement de 1921.',
+   'Trois enfants naissent dans les années qui suivent : <em>Josette</em> Marie Louise, le 14 septembre 1921 à Lyon 4<sup>e</sup> ; <em>André Lucien</em>, le 20 décembre 1922 à Lyon 4<sup>e</sup> ; et <em>Monique Suzanne</em>, que la famille appellera <em>Moni</em>, le 4 juillet 1924 à Dagneux, dans l’Ain, là où les Cambet possédaient des biens et étaient inhumés.',
+   'Josette et André n’eurent pas de descendance : la famille l’a confirmé. André, connu comme « Oncle André », mourut à Lyon 4<sup>e</sup> le 22 août 2009 ; Josette vécut jusqu’à cent ans et mourut à Rennes le 3 août 2022. C’est donc par Monique que la lignée Cambet allait rejoindre, quelques années plus tard, celle des Budini.'
+  ],
+  people:['P020','P022','P024','P018','P010','P003','P012'], sources:['S026','S027','S025','S125','S014','S015','S013','S004']},
+ {id:'ch6', num:'VI', toc:'Saint-Gratien', years:'1950 – 2015', title:'Saint-Gratien : quand deux mondes se rejoignent',
+  paras:[
+   'Au nord de Paris, à Saint-Gratien, deux lignées venues de mondes lointains finissent par se rejoindre : celle des Budini, partie de Porto Recanati et passée par le canal de Suez, et celle des Cambet, descendue des collines de Savoie et passée par Lyon et Dagneux. <em>Dominique Denis Budini</em> et <em>Monique Cambet</em> partagent leur vie au <em>4, avenue Jeanne d’Arc, à Saint-Gratien</em>.',
+   'La copie intégrale de l’acte de décès de Dominique, délivrée par la mairie d’Eaubonne le 24 décembre 2026 (acte n° 555), le dit domicilié à cette adresse et nomme son épouse « Monique, Marie CAMBET ». Elle nomme aussi ses parents, Louis Budini et Amélie Fanesi — les noms sous lesquels Luigi Giuseppe et Clelia étaient devenus français.',
+   'Dans la famille, on se souvenait d’une aïeule « Angelina », au nom de jeune fille flou, prononcé « pharisi » ou « saresi ». Les actes de 1908 ont montré qu’il s’agissait en réalité de deux femmes, la mère Clelia Fanesi et sa propre mère Angelica Solazzi, dont les prénoms et les noms s’étaient fondus au fil des récits transmis de génération en génération. Un souvenir familial situe vers 1960 le décès et l’inhumation d’« Angelina » à Saint-Gratien ; l’acte n’a pas encore été lu.',
+   'Dominique meurt le 20 novembre 1990 à Eaubonne, à l’âge de quatre-vingt-un ans, retraité. Monique, née à Dagneux en 1924, meurt le 30 mars 2015 à Eaubonne, à quatre-vingt-dix ans. Avec eux s’achève le chapitre des grands-parents, ceux qui avaient porté jusqu’à Saint-Gratien la mémoire de l’Italie, de l’Égypte, de la Savoie et de Lyon.'
+  ],
+  people:['P004','P012','P104','P105','P122'], sources:['S100','S013','S011','S002','S001']},
+ {id:'ch7', num:'VII', toc:'Temps présent', years:'1937 – 2026', title:'La diaspora et le temps présent',
+  paras:[
+   'Depuis le petit territoire qui entoure Porto Recanati et Loreto, le nom Budini a voyagé loin : en Égypte, puis en France — Eaubonne, Saint-Gratien, Marseille, où Jacqueline meurt le 9 août 2000, et Rennes, où Josette Cambet s’éteint en 2022. La famille garde aussi le souvenir de cousins en Australie, notamment <em>Italo Budini</em>, né en 1937 et récemment décédé selon Bruno. Le lien généalogique exact reste à établir.',
+   'Une autre piste australienne demeure une hypothèse : <em>Vittorio Budini</em>, né le 27 février 1931 à Port-Saïd, mort le 2 novembre 2019 à Austral, en Nouvelle-Galles du Sud. Aucun lien n’est établi avec Dominique ni avec Italo. Quant aux Budini d’Argentine, comme ceux d’Udine ou de Tarbes, ils restent des homonymes sans lien établi avec la lignée de Valentin : l’énigme demeure ouverte.',
+   'Le récit, lui, continue avec la génération d’aujourd’hui : <em>Bruno</em>, père de Valentin et d’Elisa ; <em>Valentin</em> ; <em>Elisa</em> ; et <em>Titouan</em>, cousin germain, confirmé par la famille. Ce sont eux qui reprennent le flambeau et rassemblent, acte après acte, les chapitres de cette histoire.',
+   'Les demandes adressées à la commune de Porto Recanati et à l’Archivio di Stato di Macerata étaient encore en attente lorsque la copie de l’acte de décès de Dominique fut délivrée, le 24 décembre 2026. Chaque réponse pourra apporter de nouveaux noms, de nouvelles dates et de nouveaux chapitres à ce roman familial.'
+  ],
+  people:['P106','P112','P006','P010','P002','P001','P103'], sources:['S002','S003','S016','S012','S014','S087','S088','S100']}
+];
+const RECIT_PLATE={src:'assets/carte-cambet-1934.jpg', kind:'archive', label:'Planche · carte publicitaire de 1934',
+  caption:'Carte publicitaire de la Maison Cambet, « céramiste-verrier, 13, rue de la Charité à Lyon », datée du 25 mai 1934 et annonçant la vente réclame du 1er au 15 juin.',
+  credit:'Source : Delcampe', sourceUrl:'https://www.delcampe.net/fr/collections/cartes-postales/france/lyon/autres--non-classes/lyon-carte-publicitaire-cambet-ceramiste-verrier-13-rue-de-la-charite-173976678.html'};
+function scrollRecitTo(id){
+  const pane=document.querySelector('#anecdotesPane');
+  const t=pane.querySelector('#'+id); if(!t)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const top=t.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop-14;
+  pane.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+  pane.querySelectorAll('.recitToc button').forEach(b=>b.classList.toggle('on',b.dataset.ch===id));
+}
 function renderAnecdotes(){
   const pane=document.querySelector('#anecdotesPane');
   pane.replaceChildren();
-  const wrap=el('div','anecWrap');
-  const head=el('div','anecHead','<div class="kicker">Anecdotes &amp; faits marquants</div><h1>Petites histoires de famille</h1><p><strong>Fun facts &amp; histoires vraies de la famille.</strong> Des détails savoureux, des métiers, des voyages et des mystères résolus, tirés des actes d’archives et des souvenirs transmis dans la famille. Cliquez sur un nom ou une source pour l’ouvrir dans l’atlas.</p>');
+  const wrap=el('div','anecWrap recitWrap');
+  const head=el('header','recitHead','<div class="kicker">La saga familiale</div><h1>Le Roman des Budini &amp; des Cambet</h1><p>Quatre siècles d’une même famille, des collines de Savoie aux quais de Lyon, de la côte adriatique aux villes du canal de Suez, jusqu’à Saint-Gratien. Un récit fidèle aux actes d’archives et aux souvenirs transmis, chapitre après chapitre.</p><div class="recitOrn" aria-hidden="true">❦</div>');
   wrap.append(head);
   const stats=el('div','anecStats');
-  [['4','continents où le nom Budini a voyagé'],[String(D.People.length),'personnes dans l’atlas'],['430+','ans d’histoire familiale'],['1','double mariage en 1908']].forEach(([b,s])=>{
-    const d=el('div','anecStat'); const bb=document.createElement('b'); bb.textContent=b; const ss=document.createElement('span'); ss.textContent=s; d.append(bb,ss); stats.append(d);
+  [['4','continents où le nom Budini a voyagé'],[String(D.People.length),'personnes dans l’atlas'],['430+','ans d’histoire familiale'],['2','doubles mariages (1908 &amp; 1929)']].forEach(([b,s])=>{
+    const d=el('div','anecStat'); const bb=document.createElement('b'); bb.textContent=b; const ss=document.createElement('span'); ss.innerHTML=s; d.append(bb,ss); stats.append(d);
   });
   wrap.append(stats);
-  const filters=el('div','anecFilters'); filters.setAttribute('aria-label','Filtrer les anecdotes');
-  ANEC_CATS.forEach(([id,label])=>{
-    const b=document.createElement('button'); b.textContent=label; b.className=anecCat===id?'on':'';
-    b.onclick=()=>{anecCat=id;renderAnecdotes()};
-    filters.append(b);
+  const toc=el('nav','recitToc'); toc.setAttribute('aria-label','Sommaire des chapitres');
+  RECIT.forEach(c=>{
+    const b=document.createElement('button'); b.type='button'; b.dataset.ch=c.id;
+    b.innerHTML='<i>'+c.num+'</i><span>'+c.toc+'</span>';
+    b.setAttribute('aria-label','Chapitre '+c.num+' · '+c.title+' ('+c.years.replace(' – ','–')+')');
+    b.title='Chapitre '+c.num+' · '+c.title+' ('+c.years+')';
+    b.onclick=()=>scrollRecitTo(c.id);
+    toc.append(b);
   });
-  wrap.append(filters);
-  const grid=el('div','anecGrid');
-  ANECDOTES.filter(a=>anecCat==='all'||a.cats.includes(anecCat)).forEach(a=>{
-    const card=el('article','anecCard'+(a.featured?' featured':''));
-    card.style.setProperty('--accent',a.accent);
-    card.innerHTML='<div class="anecTop"><span class="anecNum">'+a.n+'</span><span class="anecCat">'+a.cat+'</span></div><h2>'+a.title+'</h2><p class="anecBody">'+a.body+'</p>';
-    if(a.image){
-      const fig=document.createElement('figure'); fig.className='anecFigure';
-      const img=document.createElement('img'); img.src=a.image; img.alt=a.imageAlt||''; img.loading='lazy'; img.decoding='async';
-      fig.append(img);
-      if(a.caption){const cap=document.createElement('figcaption'); cap.textContent=a.caption; fig.append(cap);}
-      card.append(fig);
+  wrap.append(toc);
+  const book=el('div','recitBook');
+  RECIT.forEach((c,i)=>{
+    const art=el('article','recitChapter'); art.id=c.id;
+    art.innerHTML='<div class="recitKicker">Chapitre '+c.num+'</div><h2>'+c.title+'</h2><p class="recitYears">'+c.years+'</p>';
+    const text=el('div','recitText');
+    c.paras.forEach((p,j)=>{
+      const para=el('p',j===0?'dropcap':'',p); text.append(para);
+      if(c.plate&&j===2){
+        const fig=document.createElement('figure'); fig.className='recitPlate';
+        fig.innerHTML='<button type="button" aria-label="Agrandir la carte publicitaire de la Maison Cambet (1934)"><img src="'+RECIT_PLATE.src+'" alt="Carte publicitaire Cambet, céramiste-verrier, 13 rue de la Charité à Lyon, 25 mai 1934" loading="lazy" decoding="async"><span class="recitZoom" aria-hidden="true">⤢ Agrandir</span></button><figcaption><b>Planche · 1934</b>'+RECIT_PLATE.caption+' Source : Delcampe.</figcaption>';
+        fig.querySelector('button').onclick=()=>openEnvLightbox([RECIT_PLATE],0,{title:'Maison Cambet à Lyon',era:'1934'},fig.querySelector('button'));
+        text.append(fig);
+      }
+    });
+    art.append(text);
+    const foot=el('footer','recitFoot');
+    const pr=el('div','recitRow'); pr.append(el('span','lbl','Dans l’atlas'));
+    c.people.filter(id=>byId(id)).forEach(id=>{const b=el('button','chip'); b.type='button'; b.textContent=shortName(byId(id)); b.onclick=()=>openPerson(id); pr.append(b);});
+    foot.append(pr);
+    const sr=el('div','recitRow src'); sr.append(el('span','lbl','Sources'));
+    c.sources.filter(id=>sources[id]).forEach(id=>{const b=el('button','chip'); b.type='button'; b.textContent=id; b.title=sources[id].title; b.setAttribute('aria-label','Source '+id+' : '+sources[id].title); b.onclick=()=>revealSource(id); sr.append(b);});
+    foot.append(sr);
+    if(i<RECIT.length-1){
+      const nx=el('div','recitNext'); const nb=document.createElement('button'); nb.type='button';
+      nb.textContent='Chapitre suivant →'; nb.onclick=()=>scrollRecitTo(RECIT[i+1].id); nx.append(nb); foot.append(nx);
     }
-    const meta=el('div','anecMeta');
-    a.meta.forEach(t=>{const s=el('span','badge',t); meta.append(s)});
-    const tone=a.badge.startsWith('Témoignage')?'fam':a.badge.startsWith('Recherches')?'lead':'ok';
-    meta.append(el('span','badge '+tone,a.badge));
-    card.append(meta);
-    const links=el('div','anecLinks');
-    links.append(el('span','lbl','Dans l’atlas :'));
-    a.people.filter(id=>byId(id)).forEach(id=>{
-      const b=el('button','chip'); b.textContent=shortName(byId(id)); b.onclick=()=>openPerson(id); links.append(b);
-    });
-    a.sources.filter(id=>sources[id]).forEach(id=>{
-      const b=el('button','chip'); b.textContent='Source '+id; b.title=sources[id].title; b.onclick=()=>revealSource(id); links.append(b);
-    });
-    card.append(links);
-    grid.append(card);
+    art.append(foot);
+    book.append(art);
+    if(i<RECIT.length-1) book.append(el('div','recitDivider','❦'));
+    else book.append(el('div','recitEnd','<span aria-hidden="true">❦</span>Fin du récit — pour l’instant.'));
   });
-  wrap.append(grid);
+  wrap.append(book);
   pane.append(wrap);
 }
 
